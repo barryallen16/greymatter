@@ -16,7 +16,7 @@
   .pixel{font-family:"GeistPixel","Geist",sans-serif;letter-spacing:-0.02em}
   ::-webkit-scrollbar{width:8px;height:8px}
   ::-webkit-scrollbar-thumb{background:#27272a;border-radius:8px}
-  .tick{width:20px;height:20px;min-width:20px;accent-color:#10b981;touch-action:manipulation}
+  .tick{width:20px;height:20px;min-width:20px;accent-color:#14B8A6;touch-action:manipulation}
   @media (pointer:coarse){.tick{width:26px;height:26px;min-width:26px}}
   .tick:checked+span{text-decoration:line-through;opacity:0.55}
   .progress{transition:width .3s ease}
@@ -28,23 +28,23 @@
   .badge{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
 </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 antialiased">
-<header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur border-b border-zinc-800" style="padding-top:env(safe-area-inset-top);">
+<body class="bg-desk-bg text-desk-text antialiased min-h-[100dvh]">
+<header class="sticky top-0 z-30 bg-desk-bar border-b border-desk-border safe-top">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between gap-3 sm:gap-4">
     <div class="min-w-0 flex-1">
-      <h1 class="text-base sm:text-lg font-bold truncate" id="hTitle">Roadmap</h1>
-      <p class="text-[11px] sm:text-xs text-zinc-500 mono truncate" id="hSub">Loading… · <span id="dateStr"></span> · <span id="saveState"></span></p>
+      <h1 class="pixel text-base sm:text-lg font-bold truncate text-desk-text" id="hTitle">Roadmap</h1>
+      <p class="text-[11px] sm:text-xs text-desk-muted mono truncate" id="hSub">Loading… · <span id="dateStr"></span> · <span id="saveState"></span></p>
     </div>
     <div class="text-right shrink-0">
-      <div class="text-sm font-semibold"><span id="doneCount">0</span>/<span id="totalCount">0</span></div>
-      <div class="w-24 sm:w-32 h-1.5 bg-zinc-800 rounded-full mt-1 overflow-hidden"><div id="progressBar" class="h-full bg-emerald-500 progress" style="width:0%"></div></div>
+      <div class="text-sm font-semibold mono"><span id="doneCount">0</span>/<span id="totalCount">0</span></div>
+      <div class="w-24 sm:w-32 h-1.5 bg-desk-bg border border-desk-border mt-1 overflow-hidden"><div id="progressBar" class="h-full bg-desk-teal progress" style="width:0%"></div></div>
     </div>
   </div>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto scrollbar-none">
-    <button onclick="resetAll()" class="shrink-0 text-xs px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 min-h-[40px]">Reset</button>
-    <button onclick="exportMD()" class="shrink-0 text-xs px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 min-h-[40px]">Export .md</button>
-    <a href="./index.html" class="shrink-0 text-xs px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 min-h-[40px] flex items-center">All roadmaps</a>
-    <a href="../tracker/" class="shrink-0 text-xs px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 min-h-[40px] flex items-center">Tracker</a>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto" style="scrollbar-width:none">
+    <button onclick="resetAll()" class="shrink-0 text-xs px-3.5 py-2 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-muted min-h-[44px] mono">Reset</button>
+    <button onclick="exportMD()" class="shrink-0 text-xs px-3.5 py-2 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-text min-h-[44px] mono">Export .md</button>
+    <a href="./index.html" class="shrink-0 text-xs px-3.5 py-2 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-muted min-h-[44px] flex items-center mono">All roadmaps</a>
+    <a href="../tracker/" class="shrink-0 text-xs px-3.5 py-2 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-muted min-h-[44px] flex items-center mono">Tracker</a>
   </div>
 </header>
 <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-5" id="main">
@@ -100,12 +100,12 @@ function render(){
 
   const checks = [];
   let html = '';
-  if(doc.intro) html += `<section class="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5"><p class="text-sm">${esc(doc.intro)}</p></section>`;
+  if(doc.intro) html += `<section class="border border-desk-teal/40 bg-desk-card p-5"><p class="text-sm text-desk-text">${esc(doc.intro)}</p></section>`;
   html += '<section class="space-y-3">';
   (doc.phases || []).forEach(ph => {
     const color = ph.color || 'emerald';
-  const cm = {emerald:{bg:'#10b981',fg:'#000',ac:'#34d399'},blue:{bg:'#3b82f6',fg:'#fff',ac:'#60a5fa'},violet:{bg:'#8b5cf6',fg:'#fff',ac:'#a78bfa'},amber:{bg:'#f59e0b',fg:'#000',ac:'#fbbf24'}}[color] || {bg:'#10b981',fg:'#000',ac:'#34d399'};
-    html += `<div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
+  const cm = {emerald:{bg:'#14B8A6',fg:'#12151A',ac:'#14B8A6'},blue:{bg:'#38BDF8',fg:'#12151A',ac:'#38BDF8'},violet:{bg:'#A78BFA',fg:'#12151A',ac:'#A78BFA'},amber:{bg:'#E59922',fg:'#12151A',ac:'#E59922'}}[color] || {bg:'#14B8A6',fg:'#12151A',ac:'#14B8A6'};
+    html += `<div class="border border-desk-border bg-desk-card p-4">
       <div class="flex gap-2 text-xs font-semibold mono"><span class="badge" style="background:${cm.bg};color:${cm.fg}">${esc(ph.name||'Phase')}</span> ${esc(ph.badge||'')} <span class="ml-auto" style="color:${cm.ac}">${ph.count|| (ph.tasks||[]).length} ticks</span></div>
       <div class="space-y-2 mt-3">`;
     (ph.tasks || []).forEach(t => {

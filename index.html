@@ -2,15 +2,224 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grey Matter</title>
-<meta http-equiv="refresh" content="0; url=./roadmaps/">
-<link rel="canonical" href="./roadmaps/">
-<link rel="icon" href="favicon/favicon.ico" type="image/x-icon" />
-<style>body{background:#09090b;color:#a1a1aa;font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}a{color:#fff}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Grey Matter — Daily Study & Job Cockpit</title>
+<meta name="description" content="Daily study roadmaps, job pipeline, application tracker, docs, and 5,340-item reference archive.">
+<meta name="theme-color" content="#12151A">
+<link rel="stylesheet" href="./static/css/tailwind.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./static/css/fonts.css">
+<link rel="icon" href="./favicon/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="./favicon/favicon-32x32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="./favicon/favicon-16x16.png" sizes="16x16" type="image/png" />
+<link rel="apple-touch-icon" href="./favicon/apple-touch-icon.png" />
+<script src="./static/js/pixel-icons.js"></script>
+<script src="./static/js/storage.js"></script>
 </head>
-<body>
-<p>Opening today's roadmap… <a href="./roadmaps/">tap here if not redirected</a></p>
-<script>location.replace('./roadmaps/');</script>
+<body class="bg-desk-bg text-desk-text min-h-[100dvh] antialiased flex flex-col">
+
+<header class="sticky top-0 z-30 bg-desk-bar border-b border-desk-border safe-top">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <a href="./" class="flex items-center gap-2.5 shrink-0 min-h-[44px]">
+      <span class="w-2.5 h-2.5 bg-desk-teal inline-block shrink-0" aria-hidden="true"></span>
+      <span class="pixel text-base font-bold tracking-tight text-desk-text">Grey Matter</span>
+    </a>
+    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-5 overflow-x-auto text-xs sm:text-sm" style="scrollbar-width:none">
+      <a href="./" aria-current="page" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-text font-medium border-b-2 border-desk-teal">Home</a>
+      <a href="./roadmaps/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Roadmaps</a>
+      <a href="./tracker/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Tracker</a>
+      <a href="./jobs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Jobs</a>
+      <a href="./docs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Docs</a>
+      <a href="./archive/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Archive</a>
+      <a href="./scrape/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Scrape</a>
+    </nav>
+    <span id="syncLabel" class="hidden sm:inline-block mono text-[11px] uppercase tracking-wider text-desk-teal shrink-0">Checking</span>
+  </div>
+</header>
+
+<section aria-label="Today's Pulse" class="bg-desk-pulse border-b border-desk-border py-1">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-desk-border">
+    <a href="./roadmaps/2026-09-14-backend-30.html" class="py-3.5 pr-4 lg:px-5 first:lg:pl-0 flex items-baseline justify-between gap-2 hover:bg-desk-hover/50 transition-colors min-h-[44px]">
+      <span class="mono text-[11px] uppercase tracking-wider text-desk-dim">Roadmap</span>
+      <span id="pulseRoadmap" class="mono text-base sm:text-lg font-semibold text-desk-teal">0 / 36</span>
+    </a>
+    <a href="./tracker/" class="py-3.5 pl-4 lg:px-5 flex items-baseline justify-between gap-2 hover:bg-desk-hover/50 transition-colors min-h-[44px]">
+      <span class="mono text-[11px] uppercase tracking-wider text-desk-dim">Tracker</span>
+      <span id="pulseTracker" class="mono text-base sm:text-lg font-semibold text-desk-text">0 apps</span>
+    </a>
+    <a href="./tracker/" class="py-3.5 pr-4 lg:px-5 flex items-baseline justify-between gap-2 hover:bg-desk-hover/50 transition-colors min-h-[44px]">
+      <span class="mono text-[11px] uppercase tracking-wider text-desk-dim">Follow-ups</span>
+      <span id="pulseFollowups" class="mono text-base sm:text-lg font-semibold text-desk-text">0 due</span>
+    </a>
+    <a href="./jobs/" class="py-3.5 pl-4 lg:px-5 last:lg:pr-0 flex items-baseline justify-between gap-2 hover:bg-desk-hover/50 transition-colors min-h-[44px]">
+      <span class="mono text-[11px] uppercase tracking-wider text-desk-dim">New Jobs</span>
+      <span id="pulseJobs" class="mono text-base sm:text-lg font-semibold text-desk-teal">0 ranked</span>
+    </a>
+  </div>
+</section>
+
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-9 space-y-6 sm:space-y-8">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <section class="lg:col-span-7 border border-desk-border bg-desk-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+      <div>
+        <h1 class="pixel text-3xl sm:text-4xl font-bold tracking-tight text-desk-text leading-tight">Grey Matter</h1>
+        <p class="text-sm sm:text-base text-desk-muted mt-3 max-w-xl leading-relaxed">Daily study, job pipeline, and reference archive. Pick up today's Backend 30 checklist or triage new matches.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="./roadmaps/2026-09-14-backend-30.html" class="inline-flex items-center gap-2.5 bg-desk-teal hover:bg-desk-tealHover active:translate-y-px text-desk-bg font-semibold text-sm px-5 py-3 min-h-[44px] transition-colors">
+          <span>Open Today's Roadmap</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="./jobs/" class="inline-flex items-center gap-2 border border-desk-border hover:border-desk-borderStrong bg-desk-bar text-desk-text text-sm px-4 py-3 min-h-[44px] transition-colors">
+          <span>Review Jobs</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lg:col-span-5 border border-desk-border bg-desk-card p-6 flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-desk-border">
+        <h2 class="text-sm font-semibold text-desk-text">Recent Pipeline</h2>
+        <a href="./tracker/" class="mono text-xs text-desk-teal hover:underline min-h-[44px] flex items-center">All rows →</a>
+      </div>
+      <div id="recentPipeline" class="divide-y divide-desk-border flex-1 flex flex-col justify-center">
+        <div class="py-4 text-xs mono text-desk-dim">Loading tracker…</div>
+      </div>
+    </section>
+  </div>
+
+  <section aria-label="Surfaces">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-desk-border border border-desk-border">
+      <a href="./roadmaps/" class="bg-desk-bar hover:bg-desk-card p-6 flex flex-col justify-between min-h-[164px] transition-colors group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-desk-text group-hover:text-desk-teal transition-colors">Roadmaps</h2>
+            <i data-lucide="clock" class="w-4 h-4 text-desk-dim group-hover:text-desk-teal transition-colors"></i>
+          </div>
+          <p class="text-sm text-desk-muted mt-2 leading-relaxed">Daily checklists and API-editable study plans.</p>
+        </div>
+        <div id="dirRoadmaps" class="mono text-xs text-desk-teal mt-4">Backend 30 active</div>
+      </a>
+
+      <a href="./tracker/" class="bg-desk-bar hover:bg-desk-card p-6 flex flex-col justify-between min-h-[164px] transition-colors group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-desk-text group-hover:text-desk-teal transition-colors">Tracker</h2>
+            <i data-lucide="send" class="w-4 h-4 text-desk-dim group-hover:text-desk-teal transition-colors"></i>
+          </div>
+          <p class="text-sm text-desk-muted mt-2 leading-relaxed">Applications from Saved to Offer, plus attached resumes.</p>
+        </div>
+        <div id="dirTracker" class="mono text-xs text-desk-muted mt-4">0 active</div>
+      </a>
+
+      <a href="./jobs/" class="bg-desk-bar hover:bg-desk-card p-6 flex flex-col justify-between min-h-[164px] transition-colors group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-desk-text group-hover:text-desk-teal transition-colors">Jobs</h2>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-desk-dim group-hover:text-desk-teal transition-colors"></i>
+          </div>
+          <p class="text-sm text-desk-muted mt-2 leading-relaxed">Ranked matches from job-filter and fresher scrape.</p>
+        </div>
+        <div id="dirJobs" class="mono text-xs text-desk-teal mt-4">0 ranked</div>
+      </a>
+
+      <a href="./docs/" class="bg-desk-bar hover:bg-desk-card p-6 flex flex-col justify-between min-h-[164px] transition-colors group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-desk-text group-hover:text-desk-teal transition-colors">Docs</h2>
+            <i data-lucide="file" class="w-4 h-4 text-desk-dim group-hover:text-desk-teal transition-colors"></i>
+          </div>
+          <p class="text-sm text-desk-muted mt-2 leading-relaxed">Daily plan, role notes, and strategy markdown.</p>
+        </div>
+        <div class="mono text-xs text-desk-muted mt-4">9 notes</div>
+      </a>
+
+      <a href="./archive/" class="bg-desk-bar hover:bg-desk-card p-6 flex flex-col justify-between min-h-[164px] transition-colors group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-desk-text group-hover:text-desk-teal transition-colors">Archive</h2>
+            <i data-lucide="archive" class="w-4 h-4 text-desk-dim group-hover:text-desk-teal transition-colors"></i>
+          </div>
+          <p class="text-sm text-desk-muted mt-2 leading-relaxed">5,340 indexed videos and resources.</p>
+        </div>
+        <div class="mono text-xs text-desk-muted mt-4">5,340 items</div>
+      </a>
+
+      <a href="./scrape/" class="bg-desk-bar hover:bg-desk-card p-6 flex flex-col justify-between min-h-[164px] transition-colors group">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-lg font-semibold text-desk-text group-hover:text-desk-teal transition-colors">Scrape</h2>
+            <i data-lucide="zap" class="w-4 h-4 text-desk-dim group-hover:text-desk-teal transition-colors"></i>
+          </div>
+          <p class="text-sm text-desk-muted mt-2 leading-relaxed">Latest fresher pipeline report.</p>
+        </div>
+        <div class="mono text-xs text-desk-muted mt-4">Daily 08:30</div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<script>
+const qs = s => document.querySelector(s);
+const esc = s => (s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+async function hydrateDesk() {
+  let apiOk = false;
+  try {
+    const h = await fetch('/health');
+    apiOk = h.ok;
+  } catch {}
+  qs('#syncLabel').textContent = apiOk ? 'SYNCED' : 'LOCAL';
+  if (!apiOk) qs('#syncLabel').classList.replace('text-desk-teal', 'text-desk-amber');
+
+  const [apps, ranked, scraped, ticks] = await Promise.all([
+    storeGet('tracker-apps-v1'),
+    storeGet('jobfilter-jobs-v1'),
+    storeGet('jobscrape-jobs-v1'),
+    storeGet('roadmap-backend-30-ticks')
+  ]);
+
+  const appList = Array.isArray(apps) ? apps : [];
+  const today = new Date().toISOString().slice(0, 10);
+  const dueCount = appList.filter(a => a.followup && a.followup <= today && a.status !== 'offer' && a.status !== 'rejected').length;
+
+  qs('#pulseTracker').textContent = appList.length + ' apps';
+  qs('#dirTracker').textContent = appList.length + ' active';
+  qs('#pulseFollowups').textContent = dueCount + ' due';
+  if (dueCount > 0) qs('#pulseFollowups').classList.add('text-desk-amber');
+
+  const totalJobs = (Array.isArray(ranked) ? ranked.filter(j => j.judge !== 'drop').length : 0)
+    + (Array.isArray(scraped) ? scraped.length : 0);
+  qs('#pulseJobs').textContent = totalJobs + ' ranked';
+  qs('#dirJobs').textContent = totalJobs + ' ranked';
+
+  if (ticks && typeof ticks === 'object') {
+    const done = Object.values(ticks).filter(Boolean).length;
+    qs('#pulseRoadmap').textContent = done + ' / 36';
+    qs('#dirRoadmaps').textContent = done + '/36 ticks';
+  }
+
+  const pipeEl = qs('#recentPipeline');
+  const recent = appList.slice().sort((a, b) => (b.created || 0) - (a.created || 0)).slice(0, 4);
+  if (!recent.length) {
+    pipeEl.innerHTML = '<div class="py-6 text-xs mono text-desk-dim">No applications logged yet.</div>';
+    return;
+  }
+  pipeEl.innerHTML = recent.map(a => {
+    const active = ['oa', 'interview', 'offer'].includes(a.status);
+    return `<a href="./tracker/" class="py-3 flex items-center justify-between gap-3 hover:bg-desk-hover/40 transition-colors min-h-[44px]">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <span class="w-1.5 h-1.5 shrink-0 ${active ? 'bg-desk-teal' : 'bg-desk-dim'}" aria-hidden="true"></span>
+        <span class="text-sm text-desk-text truncate">${esc(a.company)} — <span class="text-desk-muted">${esc(a.role)}</span></span>
+      </span>
+      <span class="mono text-[11px] uppercase shrink-0 ${active ? 'text-desk-teal' : 'text-desk-dim'}">${esc(a.status || 'saved')}</span>
+    </a>`;
+  }).join('');
+}
+
+hydrateDesk();
+if (window.refreshIcons) refreshIcons(document.body);
+</script>
 </body>
 </html>

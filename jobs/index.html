@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Jobs — Grey Matter</title>
-<meta name="description" content="Ranked GenAI jobs published by job-filter. Open a posting, or add it to the tracker as Saved.">
+<meta name="description" content="Ranked GenAI and fresher jobs published by job-filter and scrape.">
+<meta name="theme-color" content="#12151A">
 <link rel="stylesheet" href="../static/css/tailwind.css">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../static/css/fonts.css">
 <link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
 <link rel="icon" href="../favicon/favicon-32x32.png" sizes="32x32" type="image/png" />
@@ -14,63 +17,59 @@
 <link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
 <script src="../static/js/pixel-icons.js"></script>
 <script src="../static/js/storage.js"></script>
-<style>
-  *{font-family:"Geist",system-ui,sans-serif}
-  .mono{font-family:"Geist Mono",monospace}
-  .pixel{font-family:"GeistPixel","Geist",sans-serif;letter-spacing:-0.02em}
-  html{-webkit-text-size-adjust:100%}
-  input,select,textarea{font-size:16px !important}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-  @supports(padding:max(0px)){body{padding-top:env(safe-area-inset-top)}}
-</style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased">
-<div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+<body class="bg-desk-bg text-desk-text min-h-[100dvh] antialiased flex flex-col">
 
-  <div class="flex gap-2 mb-6 overflow-x-auto">
-    <a href="../roadmaps/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="clock" class="w-4 h-4"></i> Roadmaps</a>
-    <a href="../docs/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="file" class="w-4 h-4"></i> Docs</a>
-    <a href="../archive/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="archive" class="w-4 h-4"></i> Archive</a>
-    <a href="../scrape/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="zap" class="w-4 h-4"></i> Scrape</a>
-    <a href="../tracker/" class="text-xs px-4 py-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 hover:bg-blue-500/20 flex items-center gap-2 shrink-0"><i data-lucide="send" class="w-4 h-4"></i> Tracker</a>
+<header class="sticky top-0 z-30 bg-desk-bar border-b border-desk-border safe-top">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <a href="../" class="flex items-center gap-2.5 shrink-0 min-h-[44px]">
+      <span class="w-2.5 h-2.5 bg-desk-teal inline-block shrink-0" aria-hidden="true"></span>
+      <span class="pixel text-base font-bold tracking-tight text-desk-text">Grey Matter</span>
+    </a>
+    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-5 overflow-x-auto text-xs sm:text-sm" style="scrollbar-width:none">
+      <a href="../" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Home</a>
+      <a href="../roadmaps/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Roadmaps</a>
+      <a href="../tracker/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Tracker</a>
+      <a href="../jobs/" aria-current="page" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-text font-medium border-b-2 border-desk-teal">Jobs</a>
+      <a href="../docs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Docs</a>
+      <a href="../archive/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Archive</a>
+      <a href="../scrape/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Scrape</a>
+    </nav>
+    <span id="saveState" class="hidden sm:inline-block mono text-[11px] uppercase tracking-wider text-desk-dim shrink-0"></span>
   </div>
+</header>
 
-  <div class="flex items-end gap-3">
-    <div class="flex-1 min-w-0">
-      <h1 class="pixel text-2xl font-bold">Jobs</h1>
-      <p class="text-sm text-zinc-500 mono mt-1"><span id="countLabel">0</span> ranked · <span id="trackedLabel">0</span> on tracker · <span id="saveState"></span></p>
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-desk-border">
+    <div class="min-w-0 flex-1">
+      <h1 class="pixel text-2xl sm:text-3xl font-bold tracking-tight text-desk-text">Jobs</h1>
+      <p class="text-sm text-desk-muted mono mt-1"><span id="countLabel">0</span> ranked · <span id="trackedLabel">0</span> on tracker</p>
     </div>
-    <button onclick="reload()" aria-label="Reload from server" class="shrink-0 text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 min-h-[44px] flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
+    <button onclick="reload()" aria-label="Reload from server" class="shrink-0 text-xs px-4 py-2.5 bg-desk-bar border border-desk-border hover:border-desk-borderStrong text-desk-text min-h-[44px] flex items-center gap-2 mono">
+      <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+      <span>Reload</span>
+    </button>
   </div>
 
-  <input id="q" placeholder="Search title, company, location…" autocomplete="off" spellcheck="false" aria-label="Search jobs"
-    class="mt-4 w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/60 min-h-[44px]">
-
-  <div class="flex gap-2 mt-3 overflow-x-auto pb-1" id="typeBar" style="scrollbar-width:none"></div>
-
-  <div id="list" class="mt-4 grid gap-3 sm:grid-cols-2 items-start">
-
-  <div id="empty" style="display:none" class="text-center py-14 border border-dashed border-zinc-800 rounded-2xl bg-zinc-900/30">
-    <div class="pixel text-2xl">no jobs yet</div>
-    <p class="mono text-xs text-zinc-500 mt-1">Publish from <code class="text-zinc-400">job-filter/publish.py</code> or <code class="text-zinc-400">scrape/publish.py</code> to fill this list.</p>
+  <div class="mt-4 flex flex-col sm:flex-row gap-3">
+    <input id="q" placeholder="Search title, company, location..." autocomplete="off" spellcheck="false" aria-label="Search jobs"
+      class="flex-1 px-4 py-2.5 bg-desk-card border border-desk-border placeholder-desk-dim text-sm text-desk-text focus:outline-none focus:border-desk-teal min-h-[44px]">
+    <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0" id="typeBar" style="scrollbar-width:none"></div>
   </div>
 
-  <div class="mt-8 text-xs text-zinc-600 mono flex gap-2">
-    <a href="../tracker/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Tracker</a>
-    <a href="../roadmaps/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Roadmaps</a>
-    <a href="../docs/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Docs</a>
-    <a href="../scrape/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Scrape</a>
-  </div>
-</div>
+  <div id="list" class="mt-5 grid gap-3 sm:grid-cols-2 items-start"></div>
 
-<div id="toast" role="status" style="display:none;bottom:calc(1rem + env(safe-area-inset-bottom))" class="fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg"></div>
+  <div id="empty" style="display:none" class="mt-6 text-center py-14 border border-dashed border-desk-border bg-desk-bar">
+    <div class="pixel text-xl text-desk-muted">No jobs yet</div>
+    <p class="mono text-xs text-desk-dim mt-2">Publish from <code class="text-desk-muted">job-filter/publish.py</code> or <code class="text-desk-muted">scrape/publish.py</code> to fill this list.</p>
+  </div>
+</main>
+
+<div id="toast" role="status" style="display:none;bottom:calc(1rem + env(safe-area-inset-bottom))" class="fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] items-center gap-3 border px-4 py-3 text-sm"></div>
 
 <script>
-// Ranked list published by job-filter + the fresher matches published by scrape/publish.py.
-// Shortlisting here writes the SAME row the resume skill's tracker_push.py updates:
-// rows are matched on canonical (company, role), exactly like job-filter/publish.py.
-const KEY_JOBS = 'jobfilter-jobs-v1';     // job-filter/publish.py
-const KEY_SCRAPE = 'jobscrape-jobs-v1';   // scrape/publish.py
+const KEY_JOBS = 'jobfilter-jobs-v1';
+const KEY_SCRAPE = 'jobscrape-jobs-v1';
 const KEY_TRACKER = 'tracker-apps-v1';
 const TYPES = [{id:'all',label:'All'},{id:'fulltime',label:'Full-time'},{id:'intern',label:'Intern'},{id:'scraped',label:'Scraped'}];
 let jobs = [];
@@ -78,36 +77,31 @@ let tracked = [];
 let typeFilter = 'all';
 const qs = s => document.querySelector(s);
 
-// --- identity: mirrors publish.py (canon(company, STOP_CO) + canon(role, STOP_TI)) ---
 const STOP_CO = new Set(['pvt','private','ltd','limited','llp','inc','co','corp','the']);
 const STOP_TI = new Set(['hiring','for','job','openings','urgent','the','a','an','role','position']);
 const canon = (s, stop) => (s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && !stop.has(w)).join(' ');
 const jobKey = (c, r) => canon(c, STOP_CO) + '::' + canon(r, STOP_TI);
-// tracker row id per feeder: job-filter publishes jf-<id>, the scrape pipeline js-<id>
 const rowPrefix = j => (j.source_type === 'scrape' ? 'js-' : 'jf-');
 
 function esc(s){ return (s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 const fmtDate = ts => { try { return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}); } catch { return ''; } };
-// ponytail: 24h window mirrors job-filter RECENT_HOURS; unparseable dates never badge.
 const isNew = ts => { const t = Date.parse(ts || ''); return Number.isFinite(t) && Date.now() - t < 24*3600e3; };
-const PILL = 'mono text-[11px] px-2 py-0.5 rounded-full border shrink-0';
-// Fit is judged for a 0-YOE fresher, so it is stricter than the pipeline gate on
-// purpose: the gate keeps 1-3/2-? bands in the DB, the badge must not call them fit.
+const PILL = 'mono text-[11px] px-2 py-0.5 border shrink-0';
 const fitBadge = j => {
   if (j.min_exp_years == null && j.max_exp_years == null)
-    return `<span class="${PILL} bg-zinc-800 text-zinc-400 border-zinc-800">exp unstated</span>`;
+    return `<span class="${PILL} bg-desk-bg text-desk-dim border-desk-border">exp unstated</span>`;
   const exp = `${j.min_exp_years ?? 0}–${j.max_exp_years ?? '?'}y`;
   if ((j.min_exp_years ?? 0) > 2 || (j.max_exp_years ?? 0) > 3)
-    return `<span class="${PILL} bg-amber-500/15 text-amber-300 border-amber-500/20">${exp} · exceeds fresher</span>`;
+    return `<span class="${PILL} bg-desk-amber/10 text-desk-amber border-desk-amber/30">${exp} · exceeds fresher</span>`;
   if ((j.min_exp_years ?? 0) > 0)
-    return `<span class="${PILL} bg-amber-500/15 text-amber-300 border-amber-500/20">${exp} · needs experience</span>`;
-  return `<span class="${PILL} bg-emerald-500/15 text-emerald-300 border-emerald-500/20">${exp} · fresher fit</span>`;
+    return `<span class="${PILL} bg-desk-amber/10 text-desk-amber border-desk-amber/30">${exp} · needs experience</span>`;
+  return `<span class="${PILL} bg-desk-teal/15 text-desk-teal border-desk-teal/30">${exp} · fresher fit</span>`;
 };
 
 let toastTimer;
 function toast(msg, cls){
   const el = qs('#toast');
-  el.className = `fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] flex items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg ${cls || 'border-zinc-700 bg-zinc-900 text-zinc-100'}`;
+  el.className = `fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] flex items-center gap-3 border px-4 py-3 text-sm ${cls || 'border-desk-borderStrong bg-desk-card text-desk-text'}`;
   el.innerHTML = `<span class="min-w-0 truncate">${msg}</span>`;
   el.style.display = 'flex';
   clearTimeout(toastTimer);
@@ -115,14 +109,13 @@ function toast(msg, cls){
 }
 
 async function load(){
-  qs('#saveState').textContent = 'loading…';
+  qs('#saveState').textContent = 'LOADING';
   const [ranked, scraped, rows] = await Promise.all([
     storeGet(KEY_JOBS), storeGet(KEY_SCRAPE), storeGet(KEY_TRACKER),
   ]);
-  // job-filter's ranked list first, then the fresher matches the scrape pipeline publishes
   jobs = [...(Array.isArray(ranked) ? ranked : []), ...(Array.isArray(scraped) ? scraped : [])];
   tracked = Array.isArray(rows) ? rows : [];
-  qs('#saveState').textContent = jobs.length ? 'from server' : 'nothing published';
+  qs('#saveState').textContent = jobs.length ? 'SERVER' : 'EMPTY';
   renderTypes();
   render();
 }
@@ -130,7 +123,7 @@ window.reload = () => load();
 
 function renderTypes(){
   qs('#typeBar').innerHTML = TYPES.map(t =>
-    `<button type="button" onclick="setType('${t.id}')" aria-pressed="${typeFilter===t.id}" class="shrink-0 px-3.5 py-2.5 rounded-full border text-xs font-medium mono flex items-center gap-1.5 min-h-[44px] ${typeFilter===t.id ? 'bg-white text-black border-white' : 'bg-zinc-900 text-zinc-300 border-zinc-800'}">${t.label}</button>`
+    `<button type="button" onclick="setType('${t.id}')" aria-pressed="${typeFilter===t.id}" class="shrink-0 px-3.5 py-2 border text-xs font-medium mono flex items-center gap-1.5 min-h-[44px] transition-colors ${typeFilter===t.id ? 'bg-desk-teal text-desk-bg border-desk-teal font-semibold' : 'bg-desk-bar text-desk-muted border-desk-border hover:border-desk-borderStrong'}">${t.label}</button>`
   ).join('');
 }
 window.setType = id => { typeFilter = id; renderTypes(); render(); };
@@ -139,9 +132,8 @@ function visible(){
   const q = qs('#q').value.trim().toLowerCase();
   return jobs.filter(j => {
     if (j.judge === 'drop') return false;
-    // Apply-now list: hide any stated band that needs experience.
     if ((j.min_exp_years ?? 0) > 0 || (j.max_exp_years ?? 0) > 3) return false;
-    if (typeFilter === 'scraped') {          // the whole scrape feed, whatever its job type
+    if (typeFilter === 'scraped') {
       if (j.source_type !== 'scrape') return false;
     } else if (typeFilter !== 'all' && (j.job_type || 'fulltime') !== typeFilter) return false;
     if (!q) return true;
@@ -164,32 +156,32 @@ function render(){
     const reasons = (j.match_reasons || []).slice(0, 5);
     const posted = j.date_posted || j.discovered_at;
     return `
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
-      <div class="flex items-start gap-2">
+    <article class="border border-desk-border bg-desk-card p-4 sm:p-5 hover:border-desk-borderStrong transition-colors">
+      <div class="flex items-start justify-between gap-3">
         <div class="min-w-0 flex-1">
-          <div class="font-semibold text-sm leading-tight">${esc(j.title)}</div>
-          <div class="mono text-[11px] text-zinc-500 mt-1 flex flex-wrap gap-x-2 gap-y-0.5">
-            <span class="text-zinc-400">${esc(j.company)}</span>
+          <h2 class="font-semibold text-sm sm:text-base leading-snug text-desk-text">${esc(j.title)}</h2>
+          <div class="mono text-[11px] text-desk-dim mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-desk-text font-medium">${esc(j.company)}</span>
             <span>${esc(j.location || '—')}</span>
             <span>${esc(j.site || '')}</span>
-            ${j.source_type === 'scrape' ? `<span class="${PILL} bg-zinc-800 text-zinc-400 border-zinc-800" title="published by scrape/publish.py">scraped</span>` : ''}
+            ${j.source_type === 'scrape' ? `<span class="${PILL} bg-desk-bg text-desk-muted border-desk-border">scraped</span>` : ''}
             ${fitBadge(j)}
-            ${(j.job_type === 'intern') ? '<span class="text-amber-400/90">intern</span>' : ''}
+            ${(j.job_type === 'intern') ? '<span class="text-desk-amber">intern</span>' : ''}
             ${posted ? `<span>${fmtDate(posted)}</span>` : ''}
-            ${isNew(posted) ? '<span class="mono text-[11px] px-2 py-0.5 rounded-full border shrink-0 bg-emerald-500/15 text-emerald-300 border-emerald-500/20">NEW</span>' : ''}
-            ${reasons.length ? `<span class="w-full text-zinc-500">${esc(reasons.join(' · '))}</span>` : ''}
-            ${j.description ? `<details class="w-full mt-1"><summary class="cursor-pointer text-zinc-500">Job description</summary><div class="text-zinc-400 whitespace-pre-line">${esc(j.description)}</div></details>` : ''}
+            ${isNew(posted) ? '<span class="mono text-[11px] px-2 py-0.5 bg-desk-teal text-desk-bg font-semibold shrink-0">NEW</span>' : ''}
           </div>
+          ${reasons.length ? `<div class="mono text-[11px] text-desk-muted mt-2">${esc(reasons.join(' · '))}</div>` : ''}
+          ${j.description ? `<details class="w-full mt-2"><summary class="cursor-pointer mono text-[11px] text-desk-dim hover:text-desk-text">Job description</summary><div class="text-xs text-desk-muted whitespace-pre-line mt-1.5 pt-1.5 border-t border-desk-border">${esc(j.description)}</div></details>` : ''}
         </div>
-        <span class="mono text-[11px] px-2 py-0.5 rounded-full border shrink-0 bg-blue-500/15 text-blue-300 border-blue-500/20" title="${j.tier ? 'tier ' + j.tier + ' · profile skill hits' : 'job-filter score'}">${j.tier ? j.tier + ' ' : ''}${j.score ?? 0}</span>
+        <span class="mono text-xs px-2 py-1 border shrink-0 bg-desk-bg text-desk-teal border-desk-border" title="${j.tier ? 'tier ' + j.tier : 'score'}">${j.tier ? j.tier + ' ' : ''}${j.score ?? 0}</span>
       </div>
-      <div class="flex gap-2 mt-3 flex-wrap">
-        ${j.job_url ? `<a href="${esc(j.job_url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl bg-white text-black text-xs font-semibold hover:bg-zinc-200 flex items-center gap-2 min-h-[44px]"><i data-lucide="external-link" class="w-4 h-4"></i> Open</a>` : ''}
+      <div class="flex gap-2 mt-4 pt-3 border-t border-desk-border flex-wrap">
+        ${j.job_url ? `<a href="${esc(j.job_url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 bg-desk-teal hover:bg-desk-tealHover text-desk-bg text-xs font-semibold flex items-center gap-2 min-h-[44px]"><i data-lucide="external-link" class="w-4 h-4"></i> Open</a>` : ''}
         ${row
-          ? `<a href="../tracker/" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/20 text-emerald-300 text-xs mono flex items-center gap-2 min-h-[44px]"><i data-lucide="check-circle" class="w-4 h-4"></i> On tracker — ${esc(row.status || 'saved')}</a>`
-          : `<button onclick="addToTracker('${j.id}')" class="shrink-0 px-4 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-zinc-600 text-xs mono flex items-center gap-2 min-h-[44px]"><i data-lucide="plus" class="w-4 h-4"></i> Add to tracker</button>`}
+          ? `<a href="../tracker/" class="shrink-0 px-4 py-2 bg-desk-bg border border-desk-teal/50 text-desk-teal text-xs mono flex items-center gap-2 min-h-[44px]"><i data-lucide="check-circle" class="w-4 h-4"></i> Tracked (${esc(row.status || 'saved')})</a>`
+          : `<button onclick="addToTracker('${j.id}')" class="shrink-0 px-4 py-2 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-text text-xs mono flex items-center gap-2 min-h-[44px]"><i data-lucide="plus" class="w-4 h-4"></i> Add to tracker</button>`}
       </div>
-    </div>`;
+    </article>`;
   }).join('');
   if (window.refreshIcons) refreshIcons(qs('#list'));
 }
@@ -203,7 +195,7 @@ function buildEntry(j){
     company: j.company,
     role: j.title,
     link: j.job_url || '',
-    type: '',                 // classify after reading the JD, per the tracker
+    type: '',
     status: 'saved',
     followup: '',
     notes: note,
@@ -220,7 +212,6 @@ window.addToTracker = async id => {
   tracked.forEach(r => { byId[r.id] = r; byKey[jobKey(r.company || '', r.role || '')] = r; });
   const row = byId[e.id] || byKey[jobKey(e.company, e.role)];
   if (row) {
-    // Additive, same rule as publish.py: never reset status/type/followup/files.
     ['link', 'notes', 'jd', 'created'].forEach(f => { if (!row[f] && e[f]) row[f] = e[f]; });
   } else {
     tracked.push(e);
@@ -228,7 +219,7 @@ window.addToTracker = async id => {
   const ok = await storeSet(KEY_TRACKER, tracked);
   render();
   toast(ok ? `Saved to tracker — ${esc(j.company)}` : 'Saved in this browser only (server unreachable)',
-        ok ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : 'border-amber-500/40 bg-amber-500/10 text-amber-300');
+        ok ? 'border-desk-teal bg-desk-card text-desk-teal' : 'border-desk-amber bg-desk-card text-desk-amber');
 };
 
 qs('#q').addEventListener('input', render);

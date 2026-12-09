@@ -3,83 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Archive — 5340 Screenshots · barryallen16</title>
-<meta name="description" content="Searchable archive of 5340 screenshots: career advice, YouTube, websites, visual-text notes, GitHub repos. Built for phone + laptop.">
-<meta name="theme-color" content="#09090b">
-<!-- Favicon + website logo (no border) -->
+<title>Archive — Grey Matter</title>
+<meta name="description" content="Searchable archive of 5,340 screenshots: career advice, YouTube, websites, visual-text notes, GitHub repos.">
+<meta name="theme-color" content="#12151A">
 <link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
 <link rel="icon" href="../favicon/favicon-32x32.png" sizes="32x32" type="image/png" />
 <link rel="icon" href="../favicon/favicon-16x16.png" sizes="16x16" type="image/png" />
 <link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
-<!-- Geist fonts: Sans + Mono + Pixel (Geist Pixel via vercel npm via jsDelivr) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../static/css/fonts.css">
 <link rel="stylesheet" href="../static/css/tailwind.css">
 <script src="../static/js/pixel-icons.js"></script>
 <script src="../static/js/storage.js"></script>
 <style>
-  *{font-family:"Geist",system-ui,sans-serif}
-  .mono{font-family:"Geist Mono",ui-monospace,monospace}
-  .pixel{font-family:"GeistPixel","Geist",sans-serif; letter-spacing:-0.02em}
-  ::-webkit-scrollbar{width:8px;height:8px}
-  ::-webkit-scrollbar-thumb{background:#27272a;border-radius:8px}
-  ::-webkit-scrollbar-thumb:hover{background:#3f3f46}
-  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
   body{overscroll-behavior-y:contain}
   input[type=search]::-webkit-search-cancel-button{display:none}
-  input,select,textarea{font-size:16px !important}
-  mark{background:rgba(167,139,250,.35); color:inherit; border-radius:2px; padding:0 1px}
-  .sel-ring{outline:2px solid rgba(167,139,250,.7); outline-offset:2px}
+  mark{background:rgba(20,184,166,.28); color:inherit; padding:0 1px}
+  .sel-ring{outline:2px solid #14B8A6; outline-offset:2px}
   body.noimg #grid img,body.noimg #dBody img{display:none}
   .drawer-top{display:flex;flex-direction:column;gap:1rem}
   .drawer-img{width:100%;max-height:11rem;object-fit:cover;object-position:top}
   @media(min-width:640px){.drawer-top{flex-direction:row-reverse}.drawer-img{width:240px;max-height:60vh;flex-shrink:0}}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-  @supports(padding:max(0px)){header{padding-top:env(safe-area-inset-top)}}
-  /* Pixel headline glow like vercel */
-  .pixel-glow{ text-shadow: 0 0 20px rgba(255,255,255,0.15); }
 </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
+<body class="bg-desk-bg text-desk-text antialiased min-h-[100dvh] flex flex-col">
 
-<!-- Header -->
-<header class="sticky top-0 z-30 bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6">
-    <div class="flex items-center gap-3 py-3 sm:py-4">
-      <a href="../" class="shrink-0 w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-bold text-sm pixel">A</a>
-      <div class="min-w-0 flex-1">
-        <h1 class="pixel text-[18px] sm:text-[22px] font-bold leading-none pixel-glow">archive</h1>
-        <p class="mono text-[11px] text-zinc-500 truncate">5340 screenshots · searchable · phone-first · Geist Pixel headlines</p>
-      </div>
-      <a href="../jobs/" class="flex text-xs px-3 sm:px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800">Jobs →</a>
-      <a href="../docs/" class="flex text-xs px-3 sm:px-4 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800">Docs →</a>
-      <a href="../roadmaps/" class="flex text-xs px-3 sm:px-4 py-2.5 rounded-full bg-white text-black font-semibold hover:bg-zinc-200">Roadmaps →</a>
-    </div>
+<header class="sticky top-0 z-30 bg-desk-bar border-b border-desk-border safe-top">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <a href="../" class="flex items-center gap-2.5 shrink-0 min-h-[44px]">
+      <span class="w-2.5 h-2.5 bg-desk-teal inline-block shrink-0" aria-hidden="true"></span>
+      <span class="pixel text-base font-bold tracking-tight text-desk-text">Grey Matter</span>
+    </a>
+    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-5 overflow-x-auto text-xs sm:text-sm" style="scrollbar-width:none">
+      <a href="../" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Home</a>
+      <a href="../roadmaps/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Roadmaps</a>
+      <a href="../tracker/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Tracker</a>
+      <a href="../jobs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Jobs</a>
+      <a href="../docs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Docs</a>
+      <a href="../archive/" aria-current="page" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-text font-medium border-b-2 border-desk-teal">Archive</a>
+      <a href="../scrape/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Scrape</a>
+    </nav>
+    <span class="hidden sm:inline-block mono text-[11px] uppercase tracking-wider text-desk-dim shrink-0"><span id="countLabel">5340</span> ITEMS</span>
+  </div>
 
-    <!-- Search bar -->
-    <div class="pb-3 sm:pb-4">
+  <div class="bg-desk-pulse border-t border-desk-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 space-y-2.5">
       <div class="flex gap-2">
         <div class="flex-1 relative">
-          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m21 21-4.3-4.3M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg>
-          <input id="q" type="search" aria-label="Search archive" placeholder="Search — try py, k8s, typos ok…" class="w-full pl-9 pr-10 py-3 rounded-xl bg-zinc-900 border border-zinc-800 placeholder-zinc-500 text-sm focus:outline-none focus:border-zinc-700 focus:bg-zinc-800" autocomplete="off" spellcheck="false">
-          <button id="clearBtn" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg hover:bg-zinc-700 text-zinc-400 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-desk-dim" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m21 21-4.3-4.3M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg>
+          <input id="q" type="search" aria-label="Search archive" placeholder="Search 5,340 items — try py, k8s, typos ok..." class="w-full pl-9 pr-10 py-2.5 bg-desk-bg border border-desk-border placeholder-desk-dim text-sm text-desk-text focus:outline-none focus:border-desk-teal min-h-[44px]" autocomplete="off" spellcheck="false">
+          <button id="clearBtn" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-2 text-desk-muted hover:text-desk-text flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-        <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs mono shrink-0"><span id="countLabel">5340</span></div>
-        <button id="imgBtn" onclick="toggleImgs()" aria-pressed="true" class="shrink-0 text-xs mono px-3 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-200 min-h-[44px]">Imgs on</button>
+        <button id="imgBtn" onclick="toggleImgs()" aria-pressed="true" class="shrink-0 text-xs mono px-3.5 py-2.5 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-text min-h-[44px]">Imgs on</button>
       </div>
 
-      <!-- Filters -->
-      <div class="flex gap-2 mt-3 overflow-x-auto pb-2 scrollbar-none snap-x" id="filterBar" style="scrollbar-width:none">
-        <!-- pills injected -->
-      </div>
+      <div class="flex gap-2 overflow-x-auto pb-1 snap-x" id="filterBar" style="scrollbar-width:none"></div>
 
-      <!-- active chips + sort -->
-      <div class="flex items-center gap-2 mt-2 text-xs">
+      <div class="flex items-center gap-2 text-xs">
         <div id="activeChips" class="flex gap-2 flex-wrap flex-1"></div>
-        <button id="linkBtn" onclick="toggleLink()" aria-pressed="false" class="shrink-0 mono text-xs px-3 py-2.5 rounded-full border border-zinc-800 bg-zinc-900 text-zinc-300 min-h-[44px]">Has link</button>
-        <select id="sortSel" aria-label="Sort results" class="bg-zinc-900 border border-zinc-800 rounded-full px-3 py-2.5 mono text-xs min-h-[44px]">
+        <button id="linkBtn" onclick="toggleLink()" aria-pressed="false" class="shrink-0 mono text-xs px-3 py-2 border border-desk-border bg-desk-bg text-desk-muted min-h-[44px]">Has link</button>
+        <select id="sortSel" aria-label="Sort results" class="bg-desk-bg border border-desk-border px-3 py-2 mono text-xs text-desk-text min-h-[44px]">
           <option value="recent">Recent first</option>
           <option value="relevance">Relevance</option>
         </select>
@@ -88,74 +73,53 @@
   </div>
 </header>
 
-<!-- Stats strip -->
-<div class="max-w-[1280px] mx-auto w-full px-4 sm:px-6 py-3">
-  <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 text-xs" id="statsGrid">
-    <!-- injected -->
-  </div>
+<div class="max-w-7xl mx-auto w-full px-4 sm:px-8 pt-5">
+  <div class="grid grid-cols-4 sm:grid-cols-7 gap-px bg-desk-border border border-desk-border text-xs" id="statsGrid"></div>
 </div>
 
-<!-- Main -->
-<main class="flex-1 max-w-[1280px] mx-auto w-full px-4 sm:px-6 pb-10">
-  <div id="status" class="mono text-xs text-zinc-500 py-4">Loading 5340 items…</div>
+<main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 pb-10">
+  <div id="status" class="mono text-xs text-desk-dim py-4">Loading 5,340 items…</div>
+
   <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" aria-hidden="true">
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden"><div class="p-4 flex gap-3"><div class="w-20 h-20 shrink-0 rounded-xl bg-zinc-800 animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-4 bg-zinc-800 rounded animate-pulse w-1/3"></div><div class="h-4 bg-zinc-800 rounded animate-pulse"></div><div class="h-3 bg-zinc-800 rounded animate-pulse w-2/3"></div></div></div></div>
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden hidden sm:block"><div class="p-4 flex gap-3"><div class="w-20 h-20 shrink-0 rounded-xl bg-zinc-800 animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-4 bg-zinc-800 rounded animate-pulse w-1/3"></div><div class="h-4 bg-zinc-800 rounded animate-pulse"></div><div class="h-3 bg-zinc-800 rounded animate-pulse w-2/3"></div></div></div></div>
-    <div class="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden hidden lg:block"><div class="p-4 flex gap-3"><div class="w-20 h-20 shrink-0 rounded-xl bg-zinc-800 animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-4 bg-zinc-800 rounded animate-pulse w-1/3"></div><div class="h-4 bg-zinc-800 rounded animate-pulse"></div><div class="h-3 bg-zinc-800 rounded animate-pulse w-2/3"></div></div></div></div>
+    <div class="border border-desk-border bg-desk-card p-4 flex gap-3"><div class="w-20 h-20 shrink-0 bg-desk-bar animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-4 bg-desk-bar animate-pulse w-1/3"></div><div class="h-4 bg-desk-bar animate-pulse"></div><div class="h-3 bg-desk-bar animate-pulse w-2/3"></div></div></div>
+    <div class="border border-desk-border bg-desk-card p-4 hidden sm:flex gap-3"><div class="w-20 h-20 shrink-0 bg-desk-bar animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-4 bg-desk-bar animate-pulse w-1/3"></div><div class="h-4 bg-desk-bar animate-pulse"></div><div class="h-3 bg-desk-bar animate-pulse w-2/3"></div></div></div>
+    <div class="border border-desk-border bg-desk-card p-4 hidden lg:flex gap-3"><div class="w-20 h-20 shrink-0 bg-desk-bar animate-pulse"></div><div class="flex-1 space-y-2"><div class="h-4 bg-desk-bar animate-pulse w-1/3"></div><div class="h-4 bg-desk-bar animate-pulse"></div><div class="h-3 bg-desk-bar animate-pulse w-2/3"></div></div></div>
   </div>
 
   <div id="sentinel" class="h-1" aria-hidden="true"></div>
-  <!-- pagination -->
   <div id="pager" class="mt-6 hidden">
     <div class="flex items-center justify-between gap-3">
-      <span class="mono text-xs text-zinc-500" id="pageLabel"></span>
-      <button id="moreBtn" class="px-5 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-sm font-medium min-h-[44px]">Load more</button>
+      <span class="mono text-xs text-desk-dim" id="pageLabel"></span>
+      <button id="moreBtn" class="px-5 py-2.5 bg-desk-card border border-desk-border hover:border-desk-borderStrong text-sm font-medium min-h-[44px]">Load more</button>
     </div>
   </div>
 
-  <div id="empty" class="hidden text-center py-16 border border-dashed border-zinc-800 rounded-2xl bg-zinc-900/30">
-    <div class="pixel text-2xl">no matches</div>
-    <p class="mono text-xs text-zinc-500 mt-1">Try another keyword or clear filters</p>
-    <button onclick="clearAll()" class="mt-4 px-5 py-2.5 rounded-full bg-white text-black text-sm font-semibold">Clear</button>
+  <div id="empty" class="hidden text-center py-16 border border-dashed border-desk-border bg-desk-bar">
+    <div class="pixel text-xl text-desk-muted">No matches</div>
+    <p class="mono text-xs text-desk-dim mt-1">Try another keyword or clear filters</p>
+    <button onclick="clearAll()" class="mt-4 px-5 py-2.5 bg-desk-teal text-desk-bg text-sm font-semibold min-h-[44px]">Clear</button>
   </div>
 </main>
 
-<!-- Detail drawer -->
 <div id="drawer" class="fixed inset-0 z-50 hidden">
-  <div id="drawerBg" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-  <div class="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[720px] bg-zinc-950 border-t sm:border-l border-zinc-800 rounded-t-2xl sm:rounded-none max-h-[92vh] sm:max-h-none flex flex-col overflow-hidden">
-    <div class="sm:hidden pt-2 flex justify-center shrink-0" aria-hidden="true"><div class="w-10 h-1 rounded-full bg-zinc-700"></div></div>
-    <div class="flex items-center gap-3 p-4 border-b border-zinc-800 shrink-0">
+  <div id="drawerBg" class="absolute inset-0 bg-black/75"></div>
+  <div class="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[720px] bg-desk-bg border-t sm:border-l border-desk-borderStrong max-h-[92vh] sm:max-h-none flex flex-col overflow-hidden">
+    <div class="flex items-center gap-3 p-4 border-b border-desk-border bg-desk-bar shrink-0">
       <div class="min-w-0 flex-1">
-        <div id="dCat" class="mono text-[11px] px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 inline-block"></div>
-        <h2 id="dTitle" class="font-semibold leading-tight mt-1 line-clamp-2"></h2>
-        <p id="dMeta" class="mono text-xs text-zinc-500 truncate"></p>
+        <div id="dCat" class="mono text-[11px] px-2 py-0.5 border inline-block"></div>
+        <h2 id="dTitle" class="font-semibold leading-tight mt-1 line-clamp-2 text-desk-text"></h2>
+        <p id="dMeta" class="mono text-xs text-desk-dim truncate"></p>
       </div>
-      <button id="closeDrawer" class="shrink-0 w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button id="closeDrawer" aria-label="Close detail" class="shrink-0 w-11 h-11 bg-desk-card border border-desk-border hover:border-desk-borderStrong flex items-center justify-center text-desk-text"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div id="dBody" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4"></div>
-    <div class="p-4 border-t border-zinc-800 flex gap-2 shrink-0">
-      <a id="dUrl" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 hidden">Open URL →</a>
-      <button id="copyBtn" onclick="copyLink()" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm min-h-[44px]">Copy link</button>
-      <button onclick="closeDrawer()" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm">Close</button>
+    <div class="p-4 border-t border-desk-border bg-desk-bar flex gap-2 shrink-0">
+      <a id="dUrl" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-2.5 bg-desk-teal text-desk-bg font-semibold text-sm hover:bg-desk-tealHover hidden min-h-[44px] flex items-center justify-center">Open URL →</a>
+      <button id="copyBtn" onclick="copyLink()" class="px-4 py-2.5 bg-desk-card border border-desk-border text-sm text-desk-text min-h-[44px]">Copy link</button>
+      <button onclick="closeDrawer()" class="px-4 py-2.5 bg-desk-card border border-desk-border text-sm text-desk-muted min-h-[44px]">Close</button>
     </div>
   </div>
 </div>
-
-<footer class="border-t border-zinc-800 py-6">
-  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row gap-3 justify-between text-xs mono text-zinc-600">
-    <div>
-      <span class="pixel text-zinc-300">Geist</span> Sans + Mono + <span class="pixel">Pixel</span> · built for isroot.in subdomain · works offline after load
-      <br>Source: <code class="bg-zinc-900 px-1 rounded">results.enriched.jsonl</code> · thumbs are compressed webp (see scripts/build_thumbs.sh)
-    </div>
-    <div class="flex gap-2">
-      <a href="../docs/" class="px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800">Docs</a>
-      <a href="../roadmaps/" class="px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800">Roadmaps</a>
-      <a href="../tracker/" class="px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800">Tracker</a>
-      <a href="../jobs/" class="px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800">Jobs</a>
-    </div>
-  </div>
-</footer>
 
 <script>
 const DATA_URLS = [
@@ -175,10 +139,9 @@ let linkOnly = false;
 let noimg = false;
 storeGet('archive-noimg').then(v=>{ noimg = v==='1'; if(noimg) document.body.classList.add('noimg'); if(typeof renderToggles==='function') renderToggles(); });
 let page = 0;
-const PAGE_SIZE = 24; // mobile 24 keeps smooth
+const PAGE_SIZE = 24;
 const qs = s => document.querySelector(s);
 
-// State (restored from URL in init())
 let q = '';
 let cat = 'all';
 let sort = 'recent';
@@ -191,7 +154,7 @@ const CATS = [
   {id:'visual_text', label:'Visual', count:0},
   {id:'github_repo', label:'GitHub', count:0},
   {id:'quote', label:'Quotes', count:0},
-  {id:'other', label:'Other', count:0}, // includes uncategorized (none)
+  {id:'other', label:'Other', count:0},
 ];
 
 function catLabel(c){ const f = CATS.find(x=>x.id===c); return f ? f.label : 'Other'; }
@@ -199,48 +162,43 @@ function catMatch(r){ return cat==='all' || r.category===cat || (cat==='other' &
 
 function catColor(c){
   const m = {
-    career_advice:'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
-    youtube_video:'bg-red-500/15 text-red-400 border-red-500/20',
-    website:'bg-blue-500/15 text-blue-400 border-blue-500/20',
-    visual_text:'bg-violet-500/15 text-violet-400 border-violet-500/20',
-    github_repo:'bg-yellow-500/15 text-yellow-400 border-yellow-500/20',
-    quote:'bg-pink-500/15 text-pink-400 border-pink-500/20',
-    other:'bg-zinc-700 text-zinc-300 border-zinc-600',
-    none:'bg-zinc-800 text-zinc-500 border-zinc-700'
+    career_advice:'bg-desk-teal/15 text-desk-teal border-desk-teal/30',
+    youtube_video:'bg-red-500/10 text-red-400 border-red-500/30',
+    website:'bg-sky-500/10 text-sky-300 border-sky-500/30',
+    visual_text:'bg-violet-500/10 text-violet-300 border-violet-500/30',
+    github_repo:'bg-desk-amber/10 text-desk-amber border-desk-amber/30',
+    quote:'bg-pink-500/10 text-pink-300 border-pink-500/30',
+    other:'bg-desk-bg text-desk-muted border-desk-border',
+    none:'bg-desk-bg text-desk-dim border-desk-border'
   };
   return m[c] || m.other;
 }
 
 async function load(){
-  qs('#status').textContent = 'Fetching 5340 items…';
+  qs('#status').textContent = 'Fetching 5,340 items…';
   let text = null;
-  let used = null;
   for(const url of DATA_URLS){
     try{
       const r = await fetch(url, {cache:'no-store'});
       if(!r.ok) throw new Error(r.status);
       text = await r.text();
-      used = url;
       break;
     }catch(e){}
   }
   if(!text){
-    qs('#status').innerHTML = '<span class="text-red-400">Failed to load results.enriched.jsonl</span> — serve via <code class="bg-zinc-900 px-1 rounded">python -m http.server</code> or <code>docker compose up</code>. Tried: '+DATA_URLS.join(', ');
+    qs('#status').innerHTML = '<span class="text-desk-red">Failed to load results.enriched.jsonl</span> — serve via <code class="bg-desk-card px-1">uv run python -m http.server</code>.';
     return;
   }
   const lines = text.trim().split('\n');
   RAW = [];
-  // yield once so the status paints before the synchronous 5k-line parse freezes the thread
   qs('#status').textContent = `Parsing ${lines.length} items…`;
   await new Promise(r=>setTimeout(r));
   for(const line of lines){
     if(!line.trim()) continue;
     try{
       const j = JSON.parse(line);
-      // normalize category null handling
       const cat = (j.result && j.result.category) || 'none';
       const catNorm = cat === null ? 'none' : cat;
-      // flatten for search
       const ed = j.result && j.result.extracted_data || {};
       const summary = j.result && j.result.summary || '';
       const enrichment = j.enrichment || null;
@@ -267,7 +225,6 @@ async function load(){
       });
     }catch{}
   }
-  // stats (none folds into other)
   const byCat = {};
   RAW.forEach(r=> byCat[r.category]=(byCat[r.category]||0)+1);
   CATS.forEach(c=>{
@@ -290,8 +247,8 @@ function renderFilterBar(){
   bar.innerHTML = '';
   CATS.forEach(c=>{
     const btn = document.createElement('button');
-    btn.className = 'shrink-0 snap-start px-3.5 py-2.5 rounded-full border text-xs font-medium mono flex items-center gap-1.5 ' + (c.id===cat ? 'bg-white text-black border-white' : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:bg-zinc-800');
-    btn.innerHTML = `${c.label} <span class="${c.id===cat?'text-zinc-600':'text-zinc-500'}">${c.count}</span>`;
+    btn.className = 'shrink-0 snap-start px-3 py-2 border text-xs font-medium mono flex items-center gap-1.5 min-h-[44px] transition-colors ' + (c.id===cat ? 'bg-desk-teal text-desk-bg border-desk-teal font-semibold' : 'bg-desk-bg text-desk-muted border-desk-border hover:border-desk-borderStrong hover:text-desk-text');
+    btn.innerHTML = `${c.label} <span class="${c.id===cat?'text-desk-bg/80':'text-desk-dim'}">${c.count}</span>`;
     btn.onclick = ()=> window.setCat(c.id);
     bar.appendChild(btn);
   });
@@ -300,21 +257,20 @@ function renderFilterBar(){
 function renderStats(){
   const g = qs('#statsGrid');
   const items = [
-    ['all', 'All', CATS[0].count, 'bg-zinc-900 border-zinc-800'],
-    ['career_advice', 'Career', byCatCount('career_advice'), 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'],
-    ['youtube_video', 'YouTube', byCatCount('youtube_video'), 'bg-red-500/10 border-red-500/20 text-red-300'],
-    ['website', 'Websites', byCatCount('website'), 'bg-blue-500/10 border-blue-500/20 text-blue-300'],
-    ['visual_text', 'Visual', byCatCount('visual_text'), 'bg-violet-500/10 border-violet-500/20 text-violet-300'],
-    ['github_repo', 'GitHub', byCatCount('github_repo'), 'bg-yellow-500/10 border-yellow-500/20 text-yellow-300'],
-    ['other', 'Other', byCatCount('other'), 'bg-zinc-800 border-zinc-700 text-zinc-300'],
+    ['all', 'All', CATS[0].count],
+    ['career_advice', 'Career', byCatCount('career_advice')],
+    ['youtube_video', 'YouTube', byCatCount('youtube_video')],
+    ['website', 'Websites', byCatCount('website')],
+    ['visual_text', 'Visual', byCatCount('visual_text')],
+    ['github_repo', 'GitHub', byCatCount('github_repo')],
+    ['other', 'Other', byCatCount('other')],
   ];
-  g.innerHTML = items.map(([id,k,v,cls])=>`<button type="button" onclick="setCat('${id}')" aria-pressed="${cat===id}" class="text-left rounded-xl border p-3 ${cls} ${cat===id?'ring-2 ring-white/70':''} min-h-[44px]"><div class="mono text-[11px] opacity-70">${k}</div><div class="pixel text-xl leading-none">${v}</div></button>`).join('');
+  g.innerHTML = items.map(([id,k,v])=>`<button type="button" onclick="setCat('${id}')" aria-pressed="${cat===id}" class="text-left p-3 transition-colors min-h-[44px] ${cat===id?'bg-desk-card text-desk-teal':'bg-desk-bar text-desk-text hover:bg-desk-card'}"><div class="mono text-[11px] text-desk-dim">${k}</div><div class="mono text-lg font-semibold leading-tight mt-0.5">${v}</div></button>`).join('');
   function byCatCount(id){ if(id==='other') return (CATS.find(c=>c.id==='other')||{count:0}).count; return (CATS.find(c=>c.id===id)||{count:0}).count; }
 }
 window.setCat = id => { cat = id; page = 0; renderFilterBar(); renderStats(); applyFilters(); syncUrl(); };
 
 function applyFilters(scroll=false){
-  // ponytail: token-OR + 4-gram fuzzy + tiny synonym map instead of embeddings/vector DB; upgrade when synonym miss-rate hurts (precompute embeddings JSON + cosine)
   const SYN={js:'javascript',py:'python',k8s:'kubernetes',ml:'machine learning',ai:'artificial intelligence',db:'database',os:'operating system',ts:'typescript',reactjs:'react',nodejs:'node',dsa:'data structures algorithms'};
   const stem=t=>t.endsWith('s')&&t.length>3?t.slice(0,-1):t;
   const term = q.trim().toLowerCase();
@@ -330,11 +286,9 @@ function applyFilters(scroll=false){
     r._m = matchField(r, toks);
     return true;
   });
-  // sort (a query implies relevance unless user picked otherwise)
   const eff = (term && sort==='recent') ? 'relevance' : sort;
   if(eff==='recent') VIEW.sort((a,b)=> b.timestamp - a.timestamp);
   else if(eff==='relevance' && term){
-    // _s already computed in filter above
     VIEW.sort((a,b)=> (b._s||0)-(a._s||0) + ((b.title.toLowerCase().includes(term)?1:0)-(a.title.toLowerCase().includes(term)?1:0)));
   }
   page = Math.min(page, Math.max(0, Math.ceil(VIEW.length / PAGE_SIZE)-1));
@@ -344,7 +298,6 @@ function applyFilters(scroll=false){
   renderGrid(scroll);
 }
 
-// URL state (?q=&cat=&sort=&page=) — static-safe, shareable
 function syncUrl(){
   const p = new URLSearchParams();
   if(q) p.set('q', q);
@@ -374,11 +327,11 @@ function initFromUrl(){
 function renderToggles(){
   const lb = qs('#linkBtn');
   lb.setAttribute('aria-pressed', String(linkOnly));
-  lb.className = 'shrink-0 mono text-xs px-3 py-2.5 rounded-full border min-h-[44px] ' + (linkOnly ? 'bg-white text-black border-white' : 'bg-zinc-900 text-zinc-300 border-zinc-800');
+  lb.className = 'shrink-0 mono text-xs px-3 py-2 border min-h-[44px] ' + (linkOnly ? 'bg-desk-teal text-desk-bg border-desk-teal font-semibold' : 'bg-desk-bg text-desk-muted border-desk-border');
   const ib = qs('#imgBtn');
   ib.setAttribute('aria-pressed', String(!noimg));
   ib.textContent = noimg ? 'Imgs off' : 'Imgs on';
-  ib.className = 'shrink-0 text-xs mono px-3 py-3 rounded-xl border min-h-[44px] ' + (noimg ? 'bg-zinc-900 border-zinc-800 text-zinc-500' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800 text-zinc-200');
+  ib.className = 'shrink-0 text-xs mono px-3.5 py-2.5 border min-h-[44px] ' + (noimg ? 'bg-desk-bg border-desk-border text-desk-dim' : 'bg-desk-bg border-desk-border hover:border-desk-borderStrong text-desk-text');
 }
 window.toggleLink = ()=>{ linkOnly = !linkOnly; page = 0; renderToggles(); applyFilters(); syncUrl(); };
 window.toggleImgs = ()=>{
@@ -391,12 +344,12 @@ window.toggleImgs = ()=>{
 function renderActiveChips(){
   const el = qs('#activeChips');
   const chips = [];
-  if(q) chips.push(`<span class="mono text-xs bg-zinc-800 border border-zinc-700 px-2.5 py-1 rounded-full flex items-center gap-1">“${escapeHtml(q)}” <button onclick="clearQ()" aria-label="Clear search" class="hover:text-white flex items-center"><i data-lucide="x" class="w-3 h-3"></i></button></span>`);
-  if(cat!=='all') chips.push(`<button onclick="window.setCat('all')" class="mono text-xs bg-white text-black px-2.5 py-1 rounded-full">${catLabel(cat)} ✕</button>`);
-  if(!chips.length && !q && cat==='all') chips.push(`<span class="mono text-xs text-zinc-600 py-1">Try:</span>` + ['python','k8s','sql having'].map(t=>`<button onclick="window.trySuggest('${t}')" class="mono text-xs bg-zinc-900 border border-zinc-700 px-2.5 py-1 rounded-full hover:bg-zinc-800">${t}</button>`).join(''));
-  el.innerHTML = chips.join('') || `<span class="mono text-xs text-zinc-600">${VIEW.length} results</span>`;
+  if(q) chips.push(`<span class="mono text-xs bg-desk-card border border-desk-border px-2.5 py-1 flex items-center gap-1">“${escapeHtml(q)}” <button onclick="clearQ()" aria-label="Clear search" class="hover:text-desk-text flex items-center"><i data-lucide="x" class="w-3 h-3"></i></button></span>`);
+  if(cat!=='all') chips.push(`<button onclick="window.setCat('all')" class="mono text-xs bg-desk-teal text-desk-bg font-semibold px-2.5 py-1">${catLabel(cat)} ✕</button>`);
+  if(!chips.length && !q && cat==='all') chips.push(`<span class="mono text-xs text-desk-dim py-1">Try:</span>` + ['python','k8s','sql having'].map(t=>`<button onclick="window.trySuggest('${t}')" class="mono text-xs bg-desk-bg border border-desk-border px-2.5 py-1 hover:border-desk-borderStrong">${t}</button>`).join(''));
+  el.innerHTML = chips.join('') || `<span class="mono text-xs text-desk-dim">${VIEW.length} results</span>`;
   if(window.refreshIcons) refreshIcons(el);
-  qs('#countLabel').textContent = VIEW.length;
+  qs('#countLabel').textContent = VIEW.length + ' ITEMS';
 }
 window.trySuggest = t => { qs('#q').value=t; q=t; qs('#clearBtn').classList.remove('hidden'); page=0; applyFilters(); syncUrl(); qs('#q').focus(); };
 
@@ -427,7 +380,7 @@ function renderGrid(scroll=false, append=false){
     grid.innerHTML = '';
     pager.classList.add('hidden');
     empty.classList.remove('hidden');
-    qs('#status').textContent = q ? `No matches for “${q}” — try fewer words or check spelling` : 'No matches';
+    qs('#status').textContent = q ? `No matches for “${q}”` : 'No matches';
     return;
   }
   empty.classList.add('hidden');
@@ -439,23 +392,23 @@ function renderGrid(scroll=false, append=false){
     const title = highlight(rawTitle, CUR_TOKS);
     const sum = highlight((r.summary || r.core || '').slice(0, 140), CUR_TOKS);
     const urlHost = r.link ? (()=>{ try{return new URL(r.link).hostname.replace('www.','')}catch{return ''}})() : '';
-    return `<article tabindex="0" role="button" data-i="${idx}" aria-label="${escapeHtml(rawTitle).slice(0,100)}" onclick="openDetail(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail(${idx})}" class="group text-left w-full cursor-pointer rounded-2xl border border-zinc-800 bg-zinc-900 hover:bg-zinc-800/80 hover:border-zinc-700 overflow-hidden flex flex-col gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-violet-500/40 focus:border-violet-500/50">
+    return `<article tabindex="0" role="button" data-i="${idx}" aria-label="${escapeHtml(rawTitle).slice(0,100)}" onclick="openDetail(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail(${idx})}" class="group text-left w-full cursor-pointer border border-desk-border bg-desk-card hover:border-desk-borderStrong overflow-hidden flex flex-col gap-2 transition-colors">
       <div class="p-4 flex flex-col gap-2 flex-1">
       <div class="flex gap-3">
-        ${r.thumbUrl ? `<img loading="lazy" decoding="async" src="${r.thumbUrl}" alt="" onerror="this.remove()" class="w-20 h-20 shrink-0 rounded-xl object-cover object-top bg-zinc-800">` : ''}
+        ${r.thumbUrl ? `<img loading="lazy" decoding="async" src="${r.thumbUrl}" alt="" onerror="this.remove()" class="w-20 h-20 shrink-0 object-cover object-top bg-desk-bar border border-desk-border">` : ''}
         <div class="min-w-0 flex-1">
-          <span class="mono text-[11px] px-2 py-0.5 rounded-full border ${catColor(r.category)}">${catLabel(r.category)}</span>
-          ${r._m ? `<span class="mono text-[10px] text-violet-300/80 ml-1">in ${r._m}</span>` : ''}
-          <h3 class="font-semibold text-[14px] leading-tight line-clamp-2 group-hover:text-white mt-1.5">${title || '<span class="text-zinc-500">Untitled</span>'}</h3>
+          <span class="mono text-[11px] px-2 py-0.5 border ${catColor(r.category)}">${catLabel(r.category)}</span>
+          ${r._m ? `<span class="mono text-[10px] text-desk-teal ml-1">in ${r._m}</span>` : ''}
+          <h3 class="font-semibold text-[14px] leading-tight line-clamp-2 text-desk-text mt-1.5">${title || '<span class="text-desk-dim">Untitled</span>'}</h3>
         </div>
       </div>
-      ${sum ? `<p class="mono text-xs text-zinc-400 line-clamp-2 leading-relaxed">${sum}</p>` : ''}
-      ${r.channel ? `<p class="mono text-xs text-zinc-500 truncate">${escapeHtml(r.channel)}</p>` : ''}
-      ${urlHost ? `<p class="mono text-xs text-zinc-500 truncate">${escapeHtml(urlHost)}</p>` : ''}
-      <div class="flex items-center gap-2 mt-auto pt-2 border-t border-zinc-800">
-        <span class="mono text-[11px] text-zinc-600 truncate flex-1">${r.dateStr}</span>
-        <span class="mono text-[11px] text-zinc-500">${r.repo ? escapeHtml(r.repo) : ''}</span>
-        ${r.link ? `<a href="${r.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 mono text-[11px] px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 flex items-center gap-1 min-h-[44px]">Open <i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
+      ${sum ? `<p class="mono text-xs text-desk-muted line-clamp-2 leading-relaxed">${sum}</p>` : ''}
+      ${r.channel ? `<p class="mono text-xs text-desk-dim truncate">${escapeHtml(r.channel)}</p>` : ''}
+      ${urlHost ? `<p class="mono text-xs text-desk-dim truncate">${escapeHtml(urlHost)}</p>` : ''}
+      <div class="flex items-center gap-2 mt-auto pt-2.5 border-t border-desk-border">
+        <span class="mono text-[11px] text-desk-dim truncate flex-1">${r.dateStr}</span>
+        <span class="mono text-[11px] text-desk-muted">${r.repo ? escapeHtml(r.repo) : ''}</span>
+        ${r.link ? `<a href="${r.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="shrink-0 mono text-[11px] px-3.5 py-2 bg-desk-teal text-desk-bg font-semibold hover:bg-desk-tealHover flex items-center gap-1 min-h-[44px]">Open <i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
       </div>
       </div>
     </article>`;
@@ -463,7 +416,6 @@ function renderGrid(scroll=false, append=false){
   if(append) grid.insertAdjacentHTML('beforeend', html);
   else grid.innerHTML = html;
   if(window.refreshIcons) refreshIcons(grid);
-  // infinite-scroll footer
   const hasMore = end < VIEW.length;
   pager.classList.remove('hidden');
   qs('#pageLabel').textContent = `Showing ${end} of ${VIEW.length}`;
@@ -484,7 +436,6 @@ function escapeHtml(s){
 }
 
 function linkFor(u){
-  // ponytail: domain-shaped strings get https://, paths stay text, javascript:/data: never link; full URL validation lib if this misfires
   const t=(u||'').trim();
   if(/^https?:\/\//i.test(t)) return t;
   if(/^(javascript|data|vbscript|file):/i.test(t)) return '';
@@ -492,27 +443,26 @@ function linkFor(u){
   return m ? 'https://'+m[1] : '';
 }
 
-// Drawer
 function openDetail(idx){ openItem(VIEW[idx]); }
 function openItem(r){
   if(!r) return;
   CUR = r;
   qs('#dCat').textContent = catLabel(r.category);
-  qs('#dCat').className = 'mono text-[11px] px-2 py-0.5 rounded-full border ' + catColor(r.category);
+  qs('#dCat').className = 'mono text-[11px] px-2 py-0.5 border ' + catColor(r.category);
   qs('#dTitle').textContent = r.title || r.summary || r.file_name;
   qs('#dMeta').textContent = [r.channel, r.repo, r.dateStr].filter(x=>x && x!=='—').join(' · ');
   const body = qs('#dBody');
   const rows = [];
   if(r.summary || r.core || r.thumbUrl){
-    const topTxt = `${r.summary ? `<div><div class="mono text-xs text-zinc-500 mb-1">Summary</div><p class="text-sm leading-relaxed">${escapeHtml(r.summary)}</p></div>` : ''}${r.core ? `<div><div class="mono text-xs text-zinc-500 mb-1">Core content</div><p class="text-sm leading-relaxed mono bg-zinc-900 border border-zinc-800 rounded-xl p-3 whitespace-pre-wrap">${escapeHtml(r.core)}</p></div>` : ''}`;
-    const topImg = r.thumbUrl ? `<img loading="lazy" decoding="async" src="${r.thumbUrl}" alt="Screenshot" onerror="this.remove()" class="drawer-img rounded-xl border border-zinc-800">` : '';
+    const topTxt = `${r.summary ? `<div><div class="mono text-xs text-desk-dim mb-1">Summary</div><p class="text-sm leading-relaxed text-desk-text">${escapeHtml(r.summary)}</p></div>` : ''}${r.core ? `<div><div class="mono text-xs text-desk-dim mb-1">Core content</div><p class="text-sm leading-relaxed mono bg-desk-card border border-desk-border p-3 whitespace-pre-wrap text-desk-muted">${escapeHtml(r.core)}</p></div>` : ''}`;
+    const topImg = r.thumbUrl ? `<img loading="lazy" decoding="async" src="${r.thumbUrl}" alt="Screenshot" onerror="this.remove()" class="drawer-img border border-desk-border">` : '';
     rows.push(`<div class="drawer-top">${topTxt ? `<div class="min-w-0 flex-1 space-y-4">${topTxt}</div>` : ''}${topImg}</div>`);
   }
-  if(r.link) rows.push(`<div class="mono text-xs"><div class="text-zinc-500 mb-1">URL</div><a href="${r.link}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline break-all vimium-link">${escapeHtml(r.link)}</a></div>`);
-  else if(r.url) rows.push(`<div class="mono text-xs"><div class="text-zinc-500 mb-1">URL</div><p class="text-zinc-400 break-all">${escapeHtml(r.url)}</p></div>`);
-  if(r.thumb) rows.push(`<div><div class="mono text-xs text-zinc-500 mb-1">Thumbnail text</div><p class="mono text-xs bg-zinc-900 border border-zinc-800 rounded-xl p-3">${escapeHtml(r.thumb)}</p></div>`);
-  rows.push(`<div class="mono text-xs bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-zinc-500">${escapeHtml(r.file_name)} · ${(r.confidence*100).toFixed(0)}% · ${catLabel(r.category)}</div>`);
-  if(r.enrichment) rows.push(`<details class="mono text-xs"><summary class="cursor-pointer text-zinc-400">Enrichment (yt-dlp)</summary><pre class="mt-2 bg-zinc-900 border border-zinc-800 rounded-xl p-3 overflow-x-auto">${escapeHtml(JSON.stringify(r.enrichment, null, 2))}</pre></details>`);
+  if(r.link) rows.push(`<div class="mono text-xs"><div class="text-desk-dim mb-1">URL</div><a href="${r.link}" target="_blank" rel="noopener noreferrer" class="text-desk-teal underline break-all vimium-link">${escapeHtml(r.link)}</a></div>`);
+  else if(r.url) rows.push(`<div class="mono text-xs"><div class="text-desk-dim mb-1">URL</div><p class="text-desk-muted break-all">${escapeHtml(r.url)}</p></div>`);
+  if(r.thumb) rows.push(`<div><div class="mono text-xs text-desk-dim mb-1">Thumbnail text</div><p class="mono text-xs bg-desk-card border border-desk-border p-3 text-desk-muted">${escapeHtml(r.thumb)}</p></div>`);
+  rows.push(`<div class="mono text-xs bg-desk-card border border-desk-border p-3 text-desk-dim">${escapeHtml(r.file_name)} · ${(r.confidence*100).toFixed(0)}% · ${catLabel(r.category)}</div>`);
+  if(r.enrichment) rows.push(`<details class="mono text-xs"><summary class="cursor-pointer text-desk-muted">Enrichment (yt-dlp)</summary><pre class="mt-2 bg-desk-card border border-desk-border p-3 overflow-x-auto text-desk-muted">${escapeHtml(JSON.stringify(r.enrichment, null, 2))}</pre></details>`);
   body.innerHTML = rows.join('');
   const a = qs('#dUrl');
   if(r.link){ a.href = r.link; a.classList.remove('hidden'); } else { a.classList.add('hidden'); }
@@ -545,7 +495,6 @@ document.addEventListener('keydown', e=>{
   if(e.key==='/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')){ e.preventDefault(); qs('#q').focus(); }
 });
 
-// Events (input debounced 150ms — 5k-item fuzzy scan per keystroke)
 let deb = null;
 qs('#q').addEventListener('input', e=>{
   q = e.target.value;
@@ -561,7 +510,6 @@ qs('#sortSel').onchange = e=>{ sort=e.target.value; page=0; applyFilters(); sync
 function loadMore(){ if((page+1)*PAGE_SIZE < VIEW.length){ page++; renderGrid(false, true); syncUrl(); } }
 qs('#moreBtn').onclick = loadMore;
 new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) loadMore(); }, {rootMargin:'800px'}).observe(qs('#sentinel'));
-// j/k nav + Enter to open (skipped while typing or drawer open)
 document.addEventListener('keydown', e=>{
   if(!qs('#drawer').classList.contains('hidden')) return;
   const tag = document.activeElement?.tagName||'';
@@ -577,7 +525,6 @@ document.addEventListener('keydown', e=>{
   }
 });
 
-// Init
 load();
 </script>
 </body>

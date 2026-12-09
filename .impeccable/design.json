@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Grey Matter — Newsroom Wire Desk",
+  "seedReference": "seed:0a87dfbe4bcb853d",
+  "colors": {
+    "desk-bg": "#12151A",
+    "desk-bar": "#161A21",
+    "desk-pulse": "#151920",
+    "desk-card": "#1A1F27",
+    "desk-hover": "#202630",
+    "desk-border": "#262C36",
+    "desk-border-strong": "#38414F",
+    "desk-text": "#F1F5F9",
+    "desk-muted": "#94A3B8",
+    "desk-dim": "#8E9DB2",
+    "desk-teal": "#14B8A6",
+    "desk-teal-hover": "#0D9488",
+    "desk-amber": "#E59922",
+    "desk-red": "#EF4444"
+  },
+  "typography": {
+    "display": "GeistPixel, Geist, sans-serif",
+    "sans": "Geist, ui-sans-serif, system-ui, sans-serif",
+    "mono": "Geist Mono, ui-monospace, monospace"
+  },
+  "radius": {
+    "none": "0px"
+  }
+}

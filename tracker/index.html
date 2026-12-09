@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Tracker — Grey Matter</title>
 <meta name="description" content="Job application tracker: Saved → Applied → OA → Interview → Offer → Rejected. Synced to your server.">
+<meta name="theme-color" content="#12151A">
 <link rel="stylesheet" href="../static/css/tailwind.css">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../static/css/fonts.css">
 <link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
 <link rel="icon" href="../favicon/favicon-32x32.png" sizes="32x32" type="image/png" />
@@ -15,141 +18,137 @@
 <script src="../static/js/pixel-icons.js"></script>
 <script src="../static/js/storage.js"></script>
 <style>
-  *{font-family:"Geist",system-ui,sans-serif}
-  .mono{font-family:"Geist Mono",monospace}
-  .pixel{font-family:"GeistPixel","Geist",sans-serif;letter-spacing:-0.02em}
-  html{-webkit-text-size-adjust:100%}
-  input,select,textarea{font-size:16px !important}
   summary{list-style:none}
   summary::-webkit-details-marker{display:none}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition-duration:0.01ms !important}}
-  @supports(padding:max(0px)){body{padding-top:env(safe-area-inset-top)}}
 </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+<body class="bg-desk-bg text-desk-text min-h-[100dvh] antialiased flex flex-col">
 
-  <div class="flex gap-2 mb-6 overflow-x-auto">
-    <a href="../roadmaps/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="clock" class="w-4 h-4"></i> Roadmaps</a>
-    <a href="../docs/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="file" class="w-4 h-4"></i> Docs</a>
-    <a href="../archive/" class="text-xs px-4 py-3 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 hover:bg-violet-500/20 flex items-center gap-2 shrink-0"><i data-lucide="archive" class="w-4 h-4"></i> Archive</a>
-    <a href="../scrape/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="zap" class="w-4 h-4"></i> Scrape</a>
-    <a href="../jobs/" class="text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex items-center gap-2 shrink-0"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Jobs</a>
+<header class="sticky top-0 z-30 bg-desk-bar border-b border-desk-border safe-top">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <a href="../" class="flex items-center gap-2.5 shrink-0 min-h-[44px]">
+      <span class="w-2.5 h-2.5 bg-desk-teal inline-block shrink-0" aria-hidden="true"></span>
+      <span class="pixel text-base font-bold tracking-tight text-desk-text">Grey Matter</span>
+    </a>
+    <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-5 overflow-x-auto text-xs sm:text-sm" style="scrollbar-width:none">
+      <a href="../" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Home</a>
+      <a href="../roadmaps/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Roadmaps</a>
+      <a href="../tracker/" aria-current="page" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-text font-medium border-b-2 border-desk-teal">Tracker</a>
+      <a href="../jobs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Jobs</a>
+      <a href="../docs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Docs</a>
+      <a href="../archive/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Archive</a>
+      <a href="../scrape/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Scrape</a>
+    </nav>
+    <span id="saveState" class="hidden sm:inline-block mono text-[11px] uppercase tracking-wider text-desk-dim shrink-0">synced</span>
   </div>
+</header>
 
-  <div class="flex items-end gap-3">
-    <div class="flex-1 min-w-0">
-      <h1 class="pixel text-2xl font-bold">Tracker</h1>
-      <p class="text-sm text-zinc-500 mono mt-1"><span id="countLabel">0</span> applications · <span id="todayLabel">0 today</span> · <span id="saveState">synced to server</span></p>
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-desk-border">
+    <div class="min-w-0 flex-1">
+      <h1 class="pixel text-2xl sm:text-3xl font-bold tracking-tight text-desk-text">Tracker</h1>
+      <p class="text-sm text-desk-muted mono mt-1"><span id="countLabel">0</span> applications · <span id="todayLabel">0 today</span></p>
     </div>
-    <button onclick="exportMD()" class="shrink-0 text-xs px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 min-h-[44px]">Export .md</button>
+    <button onclick="exportMD()" class="shrink-0 text-xs px-4 py-2.5 bg-desk-bar border border-desk-border hover:border-desk-borderStrong text-desk-text min-h-[44px] mono">Export .md</button>
   </div>
 
   <div class="flex gap-2 mt-4 overflow-x-auto pb-1" id="stageBar" style="scrollbar-width:none"></div>
-  <div id="followupBar" style="display:none" class="mt-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs mono text-amber-300"></div>
+  <div id="followupBar" style="display:none" class="mt-4 border border-desk-amber/50 bg-desk-amber/10 px-4 py-3 text-xs mono text-desk-amber"></div>
 
-  <div id="list" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+  <div id="list" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-  <div id="empty" class="text-center py-14 border border-dashed border-zinc-800/70 rounded-xl bg-zinc-900/30">
-    <div class="pixel text-2xl text-zinc-300">no applications yet</div>
-    <p class="mono text-xs text-zinc-500 mt-2">Open Add application below — company + role is enough</p>
+  <div id="empty" class="mt-6 text-center py-14 border border-dashed border-desk-border bg-desk-bar">
+    <div class="pixel text-xl text-desk-muted">No applications yet</div>
+    <p class="mono text-xs text-desk-dim mt-2">Add a company and role below.</p>
   </div>
 
   <details class="mt-6">
-    <summary class="cursor-pointer select-none rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 list-none">+ Add application</summary>
-    <form id="addForm" class="mt-3 rounded-xl border border-zinc-800/60 bg-zinc-900 p-4 sm:p-5 space-y-3">
+    <summary class="cursor-pointer select-none border border-desk-border bg-desk-card px-4 py-3 text-xs font-semibold text-desk-text hover:border-desk-teal transition-colors flex items-center justify-center gap-2 min-h-[44px]">+ Add application</summary>
+    <form id="addForm" class="mt-3 border border-desk-border bg-desk-card p-4 sm:p-6 space-y-3">
       <div class="grid sm:grid-cols-2 gap-3">
-        <input id="fCompany" required maxlength="80" placeholder="Company *" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/60 min-h-[44px]">
-        <input id="fRole" required maxlength="80" placeholder="Role *" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/60 min-h-[44px]">
+        <input id="fCompany" required maxlength="80" placeholder="Company *" autocomplete="off" class="w-full px-3.5 py-2.5 bg-desk-bg border border-desk-border placeholder-desk-dim text-sm text-desk-text focus:outline-none focus:border-desk-teal min-h-[44px]">
+        <input id="fRole" required maxlength="80" placeholder="Role *" autocomplete="off" class="w-full px-3.5 py-2.5 bg-desk-bg border border-desk-border placeholder-desk-dim text-sm text-desk-text focus:outline-none focus:border-desk-teal min-h-[44px]">
       </div>
-      <input id="fLink" type="url" maxlength="500" placeholder="Job link https://…" autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/60 min-h-[44px]">
-      <select id="fStatus" aria-label="Status" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm mono min-h-[44px]">
+      <input id="fLink" type="url" maxlength="500" placeholder="Job link https://…" autocomplete="off" class="w-full px-3.5 py-2.5 bg-desk-bg border border-desk-border placeholder-desk-dim text-sm text-desk-text focus:outline-none focus:border-desk-teal min-h-[44px]">
+      <select id="fStatus" aria-label="Status" class="w-full px-3.5 py-2.5 bg-desk-bg border border-desk-border text-sm mono text-desk-text min-h-[44px] focus:outline-none focus:border-desk-teal">
         <option value="saved">Saved</option><option value="applied">Applied</option><option value="oa">OA</option><option value="interview">Interview</option><option value="offer">Offer</option><option value="rejected">Rejected</option>
       </select>
-      <details class="rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3">
-        <summary class="cursor-pointer text-xs mono text-zinc-400">More — type, follow-up, note (all optional)</summary>
-        <div class="grid grid-cols-2 gap-3 mt-3">
-          <select id="fType" aria-label="Job type — classify after reading the JD" class="px-3 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm mono min-h-[44px] text-zinc-400">
+      <details class="border border-desk-border bg-desk-bg px-4 py-3">
+        <summary class="cursor-pointer text-xs mono text-desk-muted">More — type, follow-up, note (optional)</summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <select id="fType" aria-label="Job type — classify after reading the JD" class="px-3 py-2.5 bg-desk-bar border border-desk-border text-sm mono min-h-[44px] text-desk-muted">
             <option value="">Type — later</option><option value="A">A · DSA-heavy</option><option value="B">B · AI-code review</option><option value="C">C · portfolio grill</option><option value="D">D · ML from scratch</option>
           </select>
-          <input id="fFollowup" type="date" aria-label="Follow up date (auto +7 days)" class="px-3 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm mono min-h-[44px] text-zinc-400">
+          <input id="fFollowup" type="date" aria-label="Follow up date (auto +7 days)" class="px-3 py-2.5 bg-desk-bar border border-desk-border text-sm mono min-h-[44px] text-desk-muted">
         </div>
-        <p class="mono text-[11px] text-zinc-600 mt-2">Don't know the type yet? Leave it — classify after reading the JD.</p>
-        <input id="fNotes" maxlength="200" placeholder="Note — e.g. referral, recruiter name…" autocomplete="off" class="mt-3 w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/60 min-h-[44px]">
-        <textarea id="fJD" rows="3" maxlength="20000" placeholder="Job description — paste here so it's on the row at interview time (optional)" aria-label="Job description" class="mt-3 w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 placeholder-zinc-500 text-sm focus:outline-none focus:border-emerald-500/60"></textarea>
+        <input id="fNotes" maxlength="200" placeholder="Note — e.g. referral, recruiter name…" autocomplete="off" class="mt-3 w-full px-3.5 py-2.5 bg-desk-bar border border-desk-border placeholder-desk-dim text-sm text-desk-text focus:outline-none focus:border-desk-teal min-h-[44px]">
+        <textarea id="fJD" rows="3" maxlength="20000" placeholder="Job description (optional)" aria-label="Job description" class="mt-3 w-full px-3.5 py-2.5 bg-desk-bar border border-desk-border placeholder-desk-dim text-sm text-desk-text focus:outline-none focus:border-desk-teal"></textarea>
       </details>
-      <button type="submit" class="w-full py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-zinc-200 min-h-[44px]">Add application</button>
+      <button type="submit" class="w-full py-3 bg-desk-teal hover:bg-desk-tealHover text-desk-bg font-semibold text-sm min-h-[44px] transition-colors">Add application</button>
     </form>
   </details>
 
   <details class="group mt-3">
-    <summary class="cursor-pointer select-none rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100 active:scale-[0.99] transition duration-200 flex items-center justify-center gap-2 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 list-none">Master resume</summary>
-    <div class="mt-3 rounded-xl border border-zinc-800/60 bg-zinc-900 p-4 sm:p-5">
-      <div class="flex items-center gap-2">
+    <summary class="cursor-pointer select-none border border-desk-border bg-desk-bar px-4 py-3 text-xs font-medium text-desk-muted hover:text-desk-text hover:border-desk-borderStrong transition-colors flex items-center justify-center gap-2 min-h-[44px]">Master resume</summary>
+    <div class="mt-3 border border-desk-border bg-desk-card p-4 sm:p-5">
+      <div class="flex flex-wrap items-center gap-3">
         <div class="flex-1 min-w-0">
-          <h2 class="font-semibold text-sm tracking-tight">Master resume</h2>
-          <p class="mono text-[11px] text-zinc-500 mt-0.5">General base · 11 Sep 2026 · tailor per JD from this</p>
+          <h2 class="font-semibold text-sm text-desk-text">Master resume</h2>
+          <p class="mono text-[11px] text-desk-dim mt-0.5">General base · 11 Sep 2026 · tailor per JD from this</p>
         </div>
-        <button onclick="viewFile('master-resume.pdf')" class="shrink-0 px-4 py-3 rounded-lg bg-white text-black text-xs font-semibold hover:bg-zinc-200 active:scale-[0.98] transition duration-200 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50">View PDF</button>
-        <button onclick="viewFile('master-resume.docx')" aria-label="View master resume DOCX" class="shrink-0 px-4 py-3 rounded-lg bg-zinc-950/60 border border-zinc-800 text-zinc-300 hover:border-zinc-600 hover:text-zinc-100 active:scale-[0.98] transition duration-200 text-xs mono min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">DOCX</button>
+        <button onclick="viewFile('master-resume.pdf')" class="shrink-0 px-4 py-2.5 bg-desk-teal hover:bg-desk-tealHover text-desk-bg text-xs font-semibold min-h-[44px]">View PDF</button>
+        <button onclick="viewFile('master-resume.docx')" aria-label="View master resume DOCX" class="shrink-0 px-4 py-2.5 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-muted hover:text-desk-text text-xs mono min-h-[44px]">DOCX</button>
       </div>
-      <details class="group mt-3 rounded-lg border border-zinc-800/60 bg-zinc-950/50 px-4 py-3">
-        <summary class="cursor-pointer text-xs mono text-zinc-400 hover:text-zinc-200 transition-colors duration-150 flex items-center gap-1.5 min-h-[28px]"><span class="inline-block text-zinc-600 transition-transform duration-150 group-open:rotate-90">›</span>Strategy — why this version looks like this</summary>
-        <div class="mt-2 text-xs text-zinc-400 leading-relaxed whitespace-pre-line">New-grad order (Skills, Education, Projects, Experience). Leads with 5 edges: Rust Tamil tokenizer at 11-16x, LoRA 7B beating 14B at 80.39%, pipeline over 1.18M chunks, VLM distillation holding 91.6% quality at 3.14x less VRAM, GPU-job control plane across 223 runs. All 5 projects fit 1 page.</div>
+      <details class="group mt-3 border border-desk-border bg-desk-bg px-4 py-3">
+        <summary class="cursor-pointer text-xs mono text-desk-muted hover:text-desk-text flex items-center gap-1.5 min-h-[28px]">Strategy — why this version looks like this</summary>
+        <div class="mt-2 text-xs text-desk-muted leading-relaxed whitespace-pre-line">New-grad order (Skills, Education, Projects, Experience). Leads with 5 edges: Rust Tamil tokenizer at 11-16x, LoRA 7B beating 14B at 80.39%, pipeline over 1.18M chunks, VLM distillation holding 91.6% quality at 3.14x less VRAM, GPU-job control plane across 223 runs. All 5 projects fit 1 page.</div>
       </details>
-      <details class="group mt-2 rounded-lg border border-zinc-800/60 bg-zinc-950/50 px-4 py-3">
-        <summary class="cursor-pointer text-xs mono text-zinc-400 hover:text-zinc-200 transition-colors duration-150 flex items-center gap-1.5 min-h-[28px]"><span class="inline-block text-zinc-600 transition-transform duration-150 group-open:rotate-90">›</span>Gap summary — what this resume cannot fix</summary>
-        <div class="mt-2 text-xs text-zinc-400 leading-relaxed whitespace-pre-line">SIGNIFICANT: no Kubernetes / prod on-call — closest proxy is Docker + CI, don't claim K8s. SIGNIFICANT: one 3-month internship, so projects carry the page by design. MINOR: no public adoption metrics (stars/users) — omitted, add if they appear.</div>
+      <details class="group mt-2 border border-desk-border bg-desk-bg px-4 py-3">
+        <summary class="cursor-pointer text-xs mono text-desk-muted hover:text-desk-text flex items-center gap-1.5 min-h-[28px]">Gap summary — what this resume cannot fix</summary>
+        <div class="mt-2 text-xs text-desk-muted leading-relaxed whitespace-pre-line">SIGNIFICANT: no Kubernetes / prod on-call — closest proxy is Docker + CI, don't claim K8s. SIGNIFICANT: one 3-month internship, so projects carry the page by design. MINOR: no public adoption metrics (stars/users) — omitted, add if they appear.</div>
       </details>
-      <details class="group mt-2 rounded-lg border border-zinc-800/60 bg-zinc-950/50 px-4 py-3">
-        <summary class="cursor-pointer text-xs mono text-zinc-400 hover:text-zinc-200 transition-colors duration-150 flex items-center gap-1.5 min-h-[28px]"><span class="inline-block text-zinc-600 transition-transform duration-150 group-open:rotate-90">›</span>Change log — what was rewritten and why</summary>
-        <div class="mt-2 text-xs text-zinc-400 leading-relaxed whitespace-pre-line">Prose descriptions → 2 achievement bullets each (confirmed numbers only). Kaggle back on as 5th project (223 runs; tightened its bullets to hold the budget) — all 5 fit 1 page. No Awards section — both publishes already appear in project bullets.</div>
+      <details class="group mt-2 border border-desk-border bg-desk-bg px-4 py-3">
+        <summary class="cursor-pointer text-xs mono text-desk-muted hover:text-desk-text flex items-center gap-1.5 min-h-[28px]">Change log — what was rewritten and why</summary>
+        <div class="mt-2 text-xs text-desk-muted leading-relaxed whitespace-pre-line">Prose descriptions → 2 achievement bullets each (confirmed numbers only). Kaggle back on as 5th project (223 runs; tightened its bullets to hold the budget) — all 5 fit 1 page. No Awards section — both publishes already appear in project bullets.</div>
       </details>
     </div>
   </details>
+</main>
 
-  <div id="noteModal" style="display:none" class="fixed inset-0 z-50 bg-black/80 p-4" onclick="if(event.target===this)closeNote()">
-    <div class="max-w-2xl mx-auto mt-[10vh] rounded-xl border border-zinc-700 bg-zinc-900 p-5 shadow-2xl">
-      <div class="flex items-center gap-3 mb-3">
-        <h3 id="noteTitle" class="text-sm font-semibold tracking-tight flex-1 min-w-0"></h3>
-        <button onclick="closeNote()" class="text-xs px-4 py-2 rounded-lg bg-zinc-950 border border-zinc-700 text-zinc-300 hover:border-zinc-500 min-h-[40px]">Close</button>
-      </div>
-      <div id="noteBody" class="text-sm text-zinc-400 leading-relaxed whitespace-pre-line max-h-[60vh] overflow-auto"></div>
+<div id="noteModal" style="display:none" class="fixed inset-0 z-50 bg-black/80 p-4" onclick="if(event.target===this)closeNote()">
+  <div class="max-w-2xl mx-auto mt-[10vh] border border-desk-borderStrong bg-desk-card p-5">
+    <div class="flex items-center gap-3 mb-3 pb-3 border-b border-desk-border">
+      <h3 id="noteTitle" class="text-sm font-semibold flex-1 min-w-0 text-desk-text"></h3>
+      <button onclick="closeNote()" class="text-xs px-4 py-2 bg-desk-bg border border-desk-border text-desk-muted hover:text-desk-text min-h-[44px]">Close</button>
     </div>
-  </div>
-
-  <div id="viewer" style="display:none" class="fixed inset-0 z-50 bg-black/80 p-4" onclick="if(event.target===this)closeViewer()">
-    <div class="max-w-3xl mx-auto h-full flex flex-col gap-2">
-      <div class="flex items-center gap-2">
-        <span id="viewerName" class="mono text-xs text-zinc-300 truncate flex-1"></span>
-        <a id="viewerDl" href="#" download class="text-xs px-4 py-2 rounded-xl bg-white text-black font-semibold">Download</a>
-        <button onclick="closeViewer()" class="text-xs px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-700">Close</button>
-      </div>
-      <iframe id="viewerFrame" class="flex-1 w-full rounded-xl bg-white" title="File preview"></iframe>
-      <div id="viewerDoc" style="display:none" class="flex-1 w-full rounded-xl bg-white text-zinc-900 text-sm leading-relaxed p-6 overflow-auto"></div>
-    </div>
-  </div>
-
-  <div class="mt-8 text-xs text-zinc-600 mono flex gap-2">
-    <a href="../roadmaps/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Roadmaps</a>
-    <a href="../docs/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Docs</a>
-    <a href="../archive/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Archive</a>
-    <a href="../jobs/" class="px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 flex-1 text-center">Jobs</a>
+    <div id="noteBody" class="text-sm text-desk-muted leading-relaxed whitespace-pre-line max-h-[60vh] overflow-auto"></div>
   </div>
 </div>
 
-<div id="toast" role="status" style="display:none;bottom:calc(1rem + env(safe-area-inset-bottom))" class="fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg"></div>
+<div id="viewer" style="display:none" class="fixed inset-0 z-50 bg-black/85 p-4" onclick="if(event.target===this)closeViewer()">
+  <div class="max-w-4xl mx-auto h-full flex flex-col gap-2">
+    <div class="flex items-center gap-2 bg-desk-bar border border-desk-border px-3 py-2">
+      <span id="viewerName" class="mono text-xs text-desk-text truncate flex-1"></span>
+      <a id="viewerDl" href="#" download class="text-xs px-4 py-2 bg-desk-teal text-desk-bg font-semibold min-h-[40px] flex items-center">Download</a>
+      <button onclick="closeViewer()" class="text-xs px-4 py-2 bg-desk-bg border border-desk-border text-desk-muted hover:text-desk-text min-h-[40px]">Close</button>
+    </div>
+    <iframe id="viewerFrame" class="flex-1 w-full bg-white border border-desk-border" title="File preview"></iframe>
+    <div id="viewerDoc" style="display:none" class="flex-1 w-full bg-white text-zinc-900 text-sm leading-relaxed p-6 overflow-auto border border-desk-border"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" style="display:none;bottom:calc(1rem + env(safe-area-inset-bottom))" class="fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] items-center gap-3 border px-4 py-3 text-sm"></div>
 
 <script>
 const KEY = 'tracker-apps-v1';
 const STAGES = [
   {id:'all', label:'All'},
-  {id:'saved', label:'Saved', cls:'bg-zinc-800/70 text-zinc-300 border-zinc-700/50'},
-  {id:'applied', label:'Applied', cls:'bg-blue-500/12 text-blue-300 border-blue-500/25'},
-  {id:'oa', label:'OA', cls:'bg-violet-500/12 text-violet-300 border-violet-500/25'},
-  {id:'interview', label:'Interview', cls:'bg-amber-500/12 text-amber-300 border-amber-500/25'},
-  {id:'offer', label:'Offer', cls:'bg-emerald-500/12 text-emerald-300 border-emerald-500/25'},
-  {id:'rejected', label:'Rejected', cls:'bg-red-500/10 text-red-400/70 border-red-500/20'},
+  {id:'saved', label:'Saved', cls:'bg-desk-bg text-desk-muted border-desk-border'},
+  {id:'applied', label:'Applied', cls:'bg-sky-500/10 text-sky-300 border-sky-500/30'},
+  {id:'oa', label:'OA', cls:'bg-violet-500/10 text-violet-300 border-violet-500/30'},
+  {id:'interview', label:'Interview', cls:'bg-desk-amber/10 text-desk-amber border-desk-amber/40'},
+  {id:'offer', label:'Offer', cls:'bg-desk-teal/15 text-desk-teal border-desk-teal/40'},
+  {id:'rejected', label:'Rejected', cls:'bg-desk-red/10 text-red-400/80 border-desk-red/30'},
 ];
 let apps = [];
 let filter = 'all';
@@ -158,15 +157,14 @@ const qs = s => document.querySelector(s);
 let baseApps = [];
 async function load(){ apps = await storeGet(KEY) || []; baseApps = JSON.parse(JSON.stringify(apps)); }
 function setSaveState(state){
-  qs('#saveState').textContent = state==='saving' ? 'saving…'
-    : state==='ok' ? 'saved ' + new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
-    : 'saved in this browser (server unreachable)';
+  qs('#saveState').textContent = state==='saving' ? 'SAVING'
+    : state==='ok' ? 'SAVED ' + new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+    : 'LOCAL ONLY';
 }
 async function save(){
   setSaveState('saving');
-  // Re-read before writing: this page may have been open since a push added rows.
   const fresh = await storeGet(KEY);
-  if(!Array.isArray(fresh)){ setSaveState('local'); return; }  // server unreachable — never blind-overwrite
+  if(!Array.isArray(fresh)){ setSaveState('local'); return; }
   apps = mergeRows(baseApps, apps, fresh);
   baseApps = JSON.parse(JSON.stringify(apps));
   setSaveState(await storeSet(KEY, apps) ? 'ok' : 'local');
@@ -196,7 +194,7 @@ function renderFollowups(){
 
 function renderStages(){
   const c = counts();
-  qs('#stageBar').innerHTML = STAGES.map(s=>`<button type="button" onclick="setFilter('${s.id}')" aria-pressed="${filter===s.id}" class="shrink-0 px-3.5 py-2.5 rounded-full border text-xs font-medium mono flex items-center gap-1.5 min-h-[44px] ${filter===s.id ? 'bg-white text-black border-white' : 'bg-zinc-900 text-zinc-300 border-zinc-800'}">${s.label} <span class="${filter===s.id ? 'text-zinc-600' : 'text-zinc-500'}">${c[s.id]||0}</span></button>`).join('');
+  qs('#stageBar').innerHTML = STAGES.map(s=>`<button type="button" onclick="setFilter('${s.id}')" aria-pressed="${filter===s.id}" class="shrink-0 px-3.5 py-2 border text-xs font-medium mono flex items-center gap-2 min-h-[44px] transition-colors ${filter===s.id ? 'bg-desk-teal text-desk-bg border-desk-teal font-semibold' : 'bg-desk-bar text-desk-muted border-desk-border hover:border-desk-borderStrong hover:text-desk-text'}">${s.label} <span class="${filter===s.id ? 'text-desk-bg/80' : 'text-desk-dim'}">${c[s.id]||0}</span></button>`).join('');
   renderFollowups();
 }
 window.setFilter = id => { filter = id; renderStages(); renderList(); };
@@ -211,32 +209,32 @@ function renderList(){
     const rejected = a.status==='rejected', offer = a.status==='offer';
     const fuDue = a.followup && a.followup <= today;
     return `
-    <article class="rounded-xl border ${rejected ? 'border-zinc-800/40 bg-zinc-900/40' : offer ? 'border-emerald-500/25 bg-emerald-500/[0.04]' : 'border-zinc-800/60 bg-zinc-900'} p-4 flex flex-col h-full transition-colors duration-200 hover:border-zinc-700/70">
+    <article class="border ${rejected ? 'border-desk-border/50 bg-desk-bar/60' : offer ? 'border-desk-teal/60 bg-desk-card' : 'border-desk-border bg-desk-card'} p-4 flex flex-col h-full transition-colors hover:border-desk-borderStrong">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0 flex-1">
-          <h3 class="text-sm font-semibold tracking-tight leading-snug ${rejected ? 'text-zinc-400' : 'text-zinc-100'}">${esc(a.company)}</h3>
-          <p class="text-xs text-zinc-400 leading-snug mt-0.5">${esc(a.role)}</p>
+          <h3 class="text-sm font-semibold tracking-tight leading-snug ${rejected ? 'text-desk-dim' : 'text-desk-text'}">${esc(a.company)}</h3>
+          <p class="text-xs text-desk-muted leading-snug mt-0.5">${esc(a.role)}</p>
         </div>
-        <span class="mono text-[10px] font-medium uppercase tracking-[0.08em] px-2 py-1 rounded-md border shrink-0 ${stageCls(a.status)}">${stageLabel(a.status)}</span>
+        <span class="mono text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 border shrink-0 ${stageCls(a.status)}">${stageLabel(a.status)}</span>
       </div>
-      <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 mono text-[11px] tabular-nums ${rejected ? 'text-zinc-600' : 'text-zinc-500'}">
+      <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 mono text-[11px] tabular-nums ${rejected ? 'text-desk-dim' : 'text-desk-dim'}">
         <span title="${new Date(a.created).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}">${fmtDate(a.created)}</span>
         ${a.type ? `<span>Type ${esc(a.type)}</span>` : ''}
         ${a.followup ? (fuDue
-          ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-amber-300/90"><i data-lucide="clock" class="w-3 h-3"></i>due ${esc(a.followup)}</span>`
+          ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-desk-amber/10 border border-desk-amber/40 text-desk-amber"><i data-lucide="clock" class="w-3 h-3"></i>due ${esc(a.followup)}</span>`
           : `<span>follow up ${esc(a.followup)}</span>`) : ''}
       </div>
-      ${a.notes ? `<p class="mt-2 text-xs leading-relaxed ${rejected ? 'text-zinc-600' : 'text-zinc-400'}">${esc(a.notes)}</p>` : ''}
-      ${(a.jd||a.strategy||a.gaps||a.changelog) ? `<div class="mt-2 flex flex-wrap gap-1.5">${a.jd ? `<button type="button" data-title="Job description" data-body="${esc(a.jd)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-950/50 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors duration-150">Job description</button>` : ''}${a.strategy ? `<button type="button" data-title="Strategy" data-body="${esc(a.strategy)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-950/50 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors duration-150">Strategy</button>` : ''}${a.gaps ? `<button type="button" data-title="Gaps" data-body="${esc(a.gaps)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-950/50 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors duration-150">Gaps</button>` : ''}${a.changelog ? `<button type="button" data-title="Change log" data-body="${esc(a.changelog)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1.5 rounded-md border border-zinc-800 bg-zinc-950/50 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors duration-150">Change log</button>` : ''}</div>` : ''}
-      <div class="mt-auto pt-3 border-t border-zinc-800/60 flex flex-col gap-2">
-        <select onchange="setStatus('${a.id}', this.value)" aria-label="Change status" class="w-full px-3 py-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800 text-xs mono text-zinc-300 min-h-[44px] transition-colors duration-200 focus:outline-none focus:border-emerald-500/50 focus:ring-2 focus:ring-emerald-500/20">
+      ${a.notes ? `<p class="mt-2.5 text-xs leading-relaxed ${rejected ? 'text-desk-dim' : 'text-desk-muted'}">${esc(a.notes)}</p>` : ''}
+      ${(a.jd||a.strategy||a.gaps||a.changelog) ? `<div class="mt-2.5 flex flex-wrap gap-1.5">${a.jd ? `<button type="button" data-title="Job description" data-body="${esc(a.jd)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1 border border-desk-border bg-desk-bg text-desk-muted hover:text-desk-text hover:border-desk-borderStrong">JD</button>` : ''}${a.strategy ? `<button type="button" data-title="Strategy" data-body="${esc(a.strategy)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1 border border-desk-border bg-desk-bg text-desk-muted hover:text-desk-text hover:border-desk-borderStrong">Strategy</button>` : ''}${a.gaps ? `<button type="button" data-title="Gaps" data-body="${esc(a.gaps)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1 border border-desk-border bg-desk-bg text-desk-muted hover:text-desk-text hover:border-desk-borderStrong">Gaps</button>` : ''}${a.changelog ? `<button type="button" data-title="Change log" data-body="${esc(a.changelog)}" onclick="showNote(this)" class="mono text-[11px] px-2.5 py-1 border border-desk-border bg-desk-bg text-desk-muted hover:text-desk-text hover:border-desk-borderStrong">Log</button>` : ''}</div>` : ''}
+      <div class="mt-auto pt-3 border-t border-desk-border flex flex-col gap-2">
+        <select onchange="setStatus('${a.id}', this.value)" aria-label="Change status" class="w-full px-3 py-2 bg-desk-bg border border-desk-border text-xs mono text-desk-text min-h-[44px] focus:outline-none focus:border-desk-teal">
           ${STAGES.slice(1).map(s=>`<option value="${s.id}"${a.status===s.id ? ' selected' : ''}>${s.label}</option>`).join('')}
         </select>
-        <div class="flex gap-2 flex-wrap">
-          ${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-lg bg-white text-black text-xs font-semibold hover:bg-zinc-200 active:scale-[0.98] transition duration-200 flex items-center gap-1.5 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"><i data-lucide="external-link" class="w-3.5 h-3.5"></i>Open</a>` : ''}
-          ${(a.files||[]).map(f=>`<button onclick="viewFile('${esc(f)}','${esc(a.dl||'')}')" title="View ${esc(f)} (download inside)" class="shrink-0 px-3.5 py-2 rounded-lg bg-zinc-950/60 border border-zinc-800 text-zinc-300 hover:text-zinc-100 hover:border-zinc-600 active:scale-[0.98] transition duration-200 text-xs mono min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">${/\.docx$/i.test(f)?'DOCX':'PDF'}</button>`).join('')}
-          <button onclick="editLink('${a.id}')" aria-label="Edit job posting link" class="shrink-0 px-3.5 py-2 rounded-lg border border-transparent text-zinc-400 hover:text-zinc-200 hover:border-zinc-800 active:scale-[0.98] transition duration-200 text-xs mono min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40">${a.link ? 'Edit link' : 'Add link'}</button>
-          <button onclick="delApp('${a.id}')" aria-label="Delete" class="shrink-0 ml-auto px-3 py-2 rounded-lg border border-transparent text-zinc-500 hover:text-red-400 hover:border-red-500/30 active:scale-[0.98] transition duration-200 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"><i data-lucide="trash" class="w-4 h-4 pointer-events-none"></i></button>
+        <div class="flex gap-1.5 flex-wrap items-center">
+          ${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 bg-desk-teal hover:bg-desk-tealHover text-desk-bg text-xs font-semibold flex items-center gap-1.5 min-h-[44px]"><i data-lucide="external-link" class="w-3.5 h-3.5"></i>Open</a>` : ''}
+          ${(a.files||[]).map(f=>`<button onclick="viewFile('${esc(f)}','${esc(a.dl||'')}')" title="View ${esc(f)}" class="shrink-0 px-3 py-2 bg-desk-bg border border-desk-border text-desk-muted hover:text-desk-text hover:border-desk-borderStrong text-xs mono min-h-[44px]">${/\.docx$/i.test(f)?'DOCX':'PDF'}</button>`).join('')}
+          <button onclick="editLink('${a.id}')" aria-label="Edit job posting link" class="shrink-0 px-2.5 py-2 text-desk-muted hover:text-desk-text text-xs mono min-h-[44px]">${a.link ? 'Edit link' : 'Add link'}</button>
+          <button onclick="delApp('${a.id}')" aria-label="Delete" class="shrink-0 ml-auto px-3 py-2 text-desk-dim hover:text-desk-red min-h-[44px]"><i data-lucide="trash" class="w-4 h-4 pointer-events-none"></i></button>
         </div>
       </div>
     </article>`;
@@ -247,9 +245,9 @@ function renderList(){
 let toastTimer;
 function toast(msg, actionLabel, actionFn, cls){
   const el = qs('#toast');
-  el.className = `fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] flex items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg ${cls || 'border-zinc-700 bg-zinc-900 text-zinc-100'}`;
+  el.className = `fixed left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] flex items-center gap-3 border px-4 py-3 text-sm ${cls || 'border-desk-borderStrong bg-desk-card text-desk-text'}`;
   el.innerHTML = `<span class="min-w-0 truncate">${msg}</span>`
-    + (actionLabel ? `<button type="button" class="shrink-0 mono text-xs px-3 py-2 rounded-lg bg-white text-black font-semibold min-h-[44px]">${actionLabel}</button>` : '');
+    + (actionLabel ? `<button type="button" class="shrink-0 mono text-xs px-3 py-1.5 bg-desk-teal text-desk-bg font-semibold min-h-[36px]">${actionLabel}</button>` : '');
   if(actionLabel) el.querySelector('button').onclick = () => { actionFn(); el.style.display='none'; };
   el.style.display = 'flex';
   clearTimeout(toastTimer);
@@ -261,7 +259,7 @@ window.setStatus = (id, st) => {
   if(!a) return;
   const newOffer = st==='offer' && a.status!=='offer';
   a.status = st; save(); renderStages(); renderList();
-  if(newOffer) toast(`Offer — ${esc(a.company)}`, null, null, 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300');
+  if(newOffer) toast(`Offer — ${esc(a.company)}`, null, null, 'border-desk-teal bg-desk-card text-desk-teal');
 };
 function normUrl(t){
   t = (t||'').trim();
@@ -276,7 +274,7 @@ window.editLink = id => {
   const v = prompt('Job posting URL (clear the field to remove):', a.link || '');
   if(v === null) return;
   const t = normUrl(v);
-  if(v.trim() && !t){ toast('That does not look like a URL — not saved', null, null, 'border-amber-500/40 bg-amber-500/10 text-amber-300'); return; }
+  if(v.trim() && !t){ toast('That does not look like a URL — not saved', null, null, 'border-desk-amber bg-desk-card text-desk-amber'); return; }
   const had = !!a.link;
   a.link = t; save(); renderList();
   toast(t ? (had ? 'Link updated' : 'Link added') : 'Link removed');
@@ -323,15 +321,12 @@ prefillFollowup();
 load().then(()=>{ renderStages(); renderList(); });
 if(window.refreshIcons) refreshIcons(document.body);
 
-// Files live on the server (api/data/files); per-application files open
-// from the row buttons below, master resume from its card above.
 const fileUrl = n => '/api/files/' + encodeURIComponent(n);
-function loadMammoth(){  // lazy: 600KB lib loads only on first DOCX view, tracker stays light
+function loadMammoth(){
   return window.mammoth ? Promise.resolve()
     : new Promise((ok, bad) => { const s = document.createElement('script'); s.src = '../static/js/mammoth.min.js'; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
 }
 window.viewFile = async (n, dl='') => {
-  // Download with a friendly First_Last_Role name; the stored slug stays the server key.
   const ext = /\.docx$/i.test(n) ? '.docx' : '.pdf';
   const nice = (dl || n.slice(0, -ext.length)) + ext;
   qs('#viewerName').textContent = nice;
@@ -341,7 +336,6 @@ window.viewFile = async (n, dl='') => {
   qs('#viewer').style.display = '';
   const frame = qs('#viewerFrame'), doc = qs('#viewerDoc');
   if(!/\.docx$/i.test(n)){ doc.style.display = 'none'; frame.style.display = ''; frame.src = fileUrl(n); return; }
-  // ponytail: preview the PDF when it exists (exact formatting); mammoth fallback for docx-only files
   frame.style.display = 'none'; doc.style.display = '';
   doc.innerHTML = '<p class="text-zinc-500">Loading preview…</p>';
   try{
