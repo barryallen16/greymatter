@@ -33,7 +33,6 @@
       <a href="../jobs/" aria-current="page" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-text font-medium border-b-2 border-desk-teal">Jobs</a>
       <a href="../docs/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Docs</a>
       <a href="../archive/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Archive</a>
-      <a href="../scrape/" class="shrink-0 px-2.5 sm:px-1 min-h-[44px] flex items-center text-desk-muted hover:text-desk-text transition-colors">Scrape</a>
     </nav>
     <span id="saveState" class="hidden sm:inline-block mono text-[11px] uppercase tracking-wider text-desk-dim shrink-0"></span>
   </div>
@@ -114,6 +113,7 @@ async function load(){
     storeGet(KEY_JOBS), storeGet(KEY_SCRAPE), storeGet(KEY_TRACKER),
   ]);
   jobs = [...(Array.isArray(ranked) ? ranked : []), ...(Array.isArray(scraped) ? scraped : [])];
+  jobs.sort((a, b) => (Date.parse(b.date_posted || b.discovered_at || '') || 0) - (Date.parse(a.date_posted || a.discovered_at || '') || 0));
   tracked = Array.isArray(rows) ? rows : [];
   qs('#saveState').textContent = jobs.length ? 'SERVER' : 'EMPTY';
   renderTypes();
