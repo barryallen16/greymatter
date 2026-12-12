@@ -106,10 +106,12 @@ const KEY_JOBS = 'jobfilter-jobs-v1';
 const KEY_SCRAPE = 'jobscrape-jobs-v1';
 const KEY_TRACKER = 'tracker-apps-v1';
 const KEY_APPLIED = 'jobs-applied-v1';
+const KEY_DEAD = 'jobs-dead-v1';
 const TYPES = [{id:'all',label:'All'},{id:'fulltime',label:'Full-time'},{id:'intern',label:'Intern'},{id:'scraped',label:'Scraped'},{id:'applied',label:'Applied'}];
 let jobs = [];
 let tracked = [];
 let applied = new Set();
+let dead = new Set();
 let typeFilter = 'all';
 let hideApplied = false;
 const qs = s => document.querySelector(s);
@@ -165,13 +167,14 @@ function toast(msg, cls){
 
 async function load(){
   qs('#saveState').textContent = 'LOADING';
-  const [ranked, scraped, rows, appRows] = await Promise.all([
-    storeGet(KEY_JOBS), storeGet(KEY_SCRAPE), storeGet(KEY_TRACKER), storeGet(KEY_APPLIED),
+  const [ranked, scraped, rows, appRows, deadRows] = await Promise.all([
+    storeGet(KEY_JOBS), storeGet(KEY_SCRAPE), storeGet(KEY_TRACKER), storeGet(KEY_APPLIED), storeGet(KEY_DEAD),
   ]);
   jobs = [...(Array.isArray(ranked) ? ranked : []), ...(Array.isArray(scraped) ? scraped : [])];
   jobs.sort((a, b) => (Date.parse(b.date_posted || b.discovered_at || '') || 0) - (Date.parse(a.date_posted || a.discovered_at || '') || 0));
   tracked = Array.isArray(rows) ? rows : [];
   applied = new Set(Array.isArray(appRows) ? appRows : []);
+  dead = new Set(Array.isArray(deadRows) ? deadRows : []);
   qs('#saveState').textContent = jobs.length ? 'SERVER' : 'EMPTY';
   renderTypes();
   render();
@@ -180,34 +183,62 @@ window.reload = () => load();
 
 function appliedKey(j){ return rowPrefix(j) + j.id; }
 function isApplied(j){ return applied.has(appliedKey(j)); }
+function isDead(j){ return dead.has(appliedKey(j)); }
 
-window.toggleApplied = async id => {
+async function toggleMark(id, { set, key, attr, btnHtml, word }){
   const j = jobs.find(x => x.id === id);
   if (!j) return;
   const k = appliedKey(j);
-  const nowApplied = !applied.has(k);
-  if (nowApplied) applied.add(k); else applied.delete(k);
+  const on = !set.has(k);
+  if (on) set.add(k); else set.delete(k);
   render();
   const dlg = qs('#jdModal');
   if (dlg.open && dlg.dataset.jobId === id) {
-    const btn = dlg.querySelector('[data-applied-btn]');
+    const btn = dlg.querySelector(`[${attr}]`);
     if (btn) {
-      btn.outerHTML = appliedBtnHtml(j);
+      btn.outerHTML = btnHtml(j);
       if (window.refreshIcons) refreshIcons(dlg.querySelector('.jd-foot'));
     }
   }
-  const ok = await storeSet(KEY_APPLIED, [...applied].sort());
+  const ok = await storeSet(key, [...set].sort());
+  const name = esc(j.company || j.title);
   toast(
-    nowApplied
-      ? (ok ? `Marked applied - ${esc(j.company || j.title)}` : 'Marked applied (local only)')
-      : (ok ? `Unmarked applied - ${esc(j.company || j.title)}` : 'Unmarked applied (local only)'),
+    on
+      ? (ok ? `Marked ${word} - ${name}` : `Marked ${word} (local only)`)
+      : (ok ? `Unmarked ${word} - ${name}` : `Unmarked ${word} (local only)`),
     ok ? 'border-desk-teal bg-desk-card text-desk-teal' : 'border-desk-amber bg-desk-card text-desk-amber',
   );
-};
+}
+
+window.toggleApplied = id => toggleMark(id, {
+  set: applied, key: KEY_APPLIED, attr: 'data-applied-btn', btnHtml: appliedBtnHtml, word: 'applied',
+});
+window.toggleDead = id => toggleMark(id, {
+  set: dead, key: KEY_DEAD, attr: 'data-dead-btn', btnHtml: deadBtnHtml, word: 'dead',
+});
+
+const DIRECT_APPLY_HOSTS = ['unstop.com', 'wellfound.com'];
+function isDirectApplyUrl(url){
+  try {
+    const h = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    return DIRECT_APPLY_HOSTS.some(d => h === d || h.endsWith('.' + d));
+  } catch { return false; }
+}
+
+function openBtnHtml(j){
+  if (!j.job_url) return '';
+  const label = isDirectApplyUrl(j.job_url) ? 'Apply directly' : 'Open';
+  return `<a href="${esc(j.job_url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 bg-desk-teal hover:bg-desk-tealHover text-desk-bg text-xs font-semibold flex items-center gap-2 min-h-[44px]"><i data-lucide="external-link" class="w-4 h-4"></i> ${label}</a>`;
+}
 
 function appliedBtnHtml(j){
   const on = isApplied(j);
   return `<button type="button" data-applied-btn onclick="toggleApplied('${esc(j.id)}')" aria-pressed="${on}" class="shrink-0 px-3 py-2 text-xs mono flex items-center gap-1.5 min-h-[44px] transition-colors ${on ? 'border bg-desk-teal/15 border-desk-teal/50 text-desk-teal font-semibold' : 'text-desk-muted hover:text-desk-text'}"><i data-lucide="${on ? 'check-circle' : 'check'}" class="w-4 h-4"></i> ${on ? 'Applied' : 'Mark applied'}</button>`;
+}
+
+function deadBtnHtml(j){
+  const on = isDead(j);
+  return `<button type="button" data-dead-btn onclick="toggleDead('${esc(j.id)}')" aria-pressed="${on}" class="shrink-0 px-3 py-2 text-xs mono flex items-center gap-1.5 min-h-[44px] transition-colors ${on ? 'border bg-desk-amber/10 border-desk-amber/40 text-desk-amber font-semibold' : 'text-desk-muted hover:text-desk-text'}"><i data-lucide="${on ? 'ban' : 'x-circle'}" class="w-4 h-4"></i> ${on ? 'Dead' : 'Mark dead'}</button>`;
 }
 
 function renderTypes(){
@@ -235,7 +266,7 @@ function visible(){
   return jobs.filter(j => {
     if (j.judge === 'drop') return false;
     if ((j.min_exp_years ?? 0) > 0 || (j.max_exp_years ?? 0) > 3) return false;
-    if (hideApplied && isApplied(j)) return false;
+    if (hideApplied && (isApplied(j) || isDead(j))) return false;
     if (typeFilter === 'scraped') {
       if (j.source_type !== 'scrape') return false;
     } else if (typeFilter === 'applied') {
@@ -259,6 +290,7 @@ function render(){
   qs('#list').innerHTML = rows.map(j => {
     const row = trackedRow(j);
     const done = isApplied(j);
+    const deadJob = isDead(j);
     const reasons = (j.match_reasons || []).filter(r => !NOISE_REASONS.has(String(r).toLowerCase())).slice(0, 4);
     const posted = j.date_posted || j.discovered_at;
     return `
@@ -272,6 +304,7 @@ function render(){
             ${sourceLink(j)}
             ${fitBadge(j)}
             ${done ? `<span class="${PILL} bg-desk-teal/15 text-desk-teal border-desk-teal/40 font-semibold">applied</span>` : ''}
+            ${deadJob ? `<span class="${PILL} bg-desk-amber/10 text-desk-amber border-desk-amber/40 font-semibold">dead</span>` : ''}
             ${row ? `<a href="../tracker/" class="${PILL} bg-desk-bg text-desk-teal border-desk-teal/40">tracked</a>` : ''}
             ${(j.job_type === 'intern') ? '<span class="text-desk-amber">intern</span>' : ''}
             ${posted ? `<span class="num" title="${esc(fmtExact(posted))}">${fmtDate(posted)}</span>` : ''}
@@ -282,10 +315,11 @@ function render(){
         <span class="mono num text-xs px-2 py-1 border shrink-0 bg-desk-bg text-desk-teal border-desk-border" title="${j.tier ? 'tier ' + j.tier : 'score'}">${j.tier ? j.tier + ' ' : ''}${j.score ?? 0}</span>
       </div>
       <div class="flex items-center gap-2 mt-auto pt-3 border-t border-desk-border flex-wrap" style="margin-top:auto">
-        ${j.job_url ? `<a href="${esc(j.job_url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 bg-desk-teal hover:bg-desk-tealHover text-desk-bg text-xs font-semibold flex items-center gap-2 min-h-[44px]"><i data-lucide="external-link" class="w-4 h-4"></i> Open</a>` : ''}
+        ${openBtnHtml(j)}
         ${j.description ? `<button onclick="openJD('${esc(j.id)}')" class="shrink-0 px-3.5 py-2 bg-desk-bg border border-desk-border hover:border-desk-borderStrong text-desk-text text-xs mono flex items-center gap-2 min-h-[44px]"><i data-lucide="file-text" class="w-4 h-4"></i> View JD</button>` : ''}
         ${j.description ? `<button onclick="copyJD('${esc(j.id)}')" class="shrink-0 px-3 py-2 text-desk-muted hover:text-desk-text text-xs mono flex items-center gap-1.5 min-h-[44px]"><i data-lucide="copy" class="w-4 h-4"></i> Copy JD</button>` : ''}
         ${appliedBtnHtml(j)}
+        ${deadBtnHtml(j)}
       </div>
     </article>`;
   }).join('');
@@ -364,9 +398,10 @@ window.openJD = id => {
     </div>
     <div class="jd-body">${formatJD(j.description)}</div>
     <div class="jd-foot">
-      ${j.job_url ? `<a href="${esc(j.job_url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 bg-desk-teal hover:bg-desk-tealHover text-desk-bg text-xs font-semibold flex items-center gap-2 min-h-[44px]"><i data-lucide="external-link" class="w-4 h-4"></i> Open</a>` : ''}
+      ${openBtnHtml(j)}
       <button type="button" onclick="copyJD('${esc(j.id)}')" class="shrink-0 px-3 py-2 text-desk-muted hover:text-desk-text text-xs mono flex items-center gap-1.5 min-h-[44px]"><i data-lucide="copy" class="w-4 h-4"></i> Copy JD</button>
       ${appliedBtnHtml(j)}
+      ${deadBtnHtml(j)}
     </div>`;
   if (window.refreshIcons) refreshIcons(dlg);
   dlg.showModal();
