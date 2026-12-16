@@ -182,7 +182,11 @@ async function load(){
 window.reload = () => load();
 
 function appliedKey(j){ return rowPrefix(j) + j.id; }
-function isApplied(j){ return applied.has(appliedKey(j)); }
+function isApplied(j){
+  if (applied.has(appliedKey(j)) || j.applied === true) return true;
+  const r = trackedRow(j);
+  return !!r && ['applied', 'oa', 'interview', 'offer'].includes(r.status);
+}
 function isDead(j){ return dead.has(appliedKey(j)); }
 
 async function toggleMark(id, { set, key, attr, btnHtml, word }){
