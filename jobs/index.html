@@ -171,7 +171,11 @@ async function load(){
     storeGet(KEY_JOBS), storeGet(KEY_SCRAPE), storeGet(KEY_TRACKER), storeGet(KEY_APPLIED), storeGet(KEY_DEAD),
   ]);
   jobs = [...(Array.isArray(ranked) ? ranked : []), ...(Array.isArray(scraped) ? scraped : [])];
-  jobs.sort((a, b) => (Date.parse(b.date_posted || b.discovered_at || '') || 0) - (Date.parse(a.date_posted || a.discovered_at || '') || 0));
+  const tierRank = t => (t === 'A' ? 0 : t === 'B' ? 1 : 2);
+  jobs.sort((a, b) =>
+    tierRank(a.tier) - tierRank(b.tier) ||
+    (b.score ?? 0) - (a.score ?? 0) ||
+    (Date.parse(b.date_posted || b.discovered_at || '') || 0) - (Date.parse(a.date_posted || a.discovered_at || '') || 0));
   tracked = Array.isArray(rows) ? rows : [];
   applied = new Set(Array.isArray(appRows) ? appRows : []);
   dead = new Set(Array.isArray(deadRows) ? deadRows : []);
